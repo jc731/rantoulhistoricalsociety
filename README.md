@@ -27,6 +27,7 @@ Primary focus: steps 1–2. Soft CTAs for 3, light framing for 4.
 | `/exhibits` | Exhibits overview (placeholder-friendly; future expansion) |
 | `/events` | Events list (placeholder; future CMS) |
 | `/support` | Support — membership, volunteering, donations (incl. in-person + planned online) |
+| `/shop` | Museum shop — Chanute memorabilia (coin, mug, shot glass); Stripe Payment Links, "Call to order" until they exist |
 | `/contact` | Contact — form or contact details |
 
 **Navigation:** Simple, persistent header nav plus footer with address, contact, and Facebook link.
@@ -104,6 +105,9 @@ Images in `src/images/` are used with the registry in `image-assets.json` for al
 | rantoul-agricultural-history-plows-exhibit.jpg | ✓ | Available |
 | cyclone-mechanical-horse-ride-rantoul-museum.jpg | ✓ | Available |
 | vintage-magneto-wall-telephones-collection.jpg | ✓ | Available |
+| chanute-air-force-base-50th-anniversary-coin.jpg | ✓ | `/shop` (category `Shop`, kept out of the Exhibits gallery) |
+| chanute-air-force-base-shot-glass-rantoul.jpg | ✓ | `/shop` (category `Shop`) |
+| chanute-memorabilia-coin-mug-shot-glass.jpg | ✓ | `/shop` group photo (category `Shop`) |
 | — | vintage-print-shop-potbelly-stove-museum.jpg | **Not in registry** — add to `image-assets.json` if you want to use it on the site |
 
 All site images must be listed in `image-assets.json` and exist in `src/images/`; copies are placed in `public/images/` at build. The project uses Astro’s passthrough image service (no Sharp dependency). To enable build-time image optimization (resize, WebP, etc.), install `sharp` and remove the `image.service: passthroughImageService()` option from `astro.config.mjs`.
@@ -119,6 +123,16 @@ Deployment target is not fixed yet. Options that fit the stack:
 - **Any static host** — export is standard static HTML/CSS/JS.
 
 Configure the chosen platform to build from the repo with `pnpm build` and publish the `dist/` output.
+
+---
+
+## Shop
+
+Items and checkout links live in `src/data/shop.ts`; prices are recorded, with their source, in the Shop table in `content-reference.md`. `pnpm build` runs `scripts/check-shop.mjs` after `astro build`, and it fails the build if the built `/shop` page disagrees with that table, a card is missing "plus shipping", a buy link is not a `https://buy.stripe.com/` Payment Link, or an image is missing from the registry or `dist/images`.
+
+To go live: create the Stripe Payment Links (collect shipping address; shipping rates for USPS and $0 pickup; after payment redirect to `/thank-you?type=order`) and replace each `TODO_STRIPE_LINK_*` value. No other change needed.
+
+Shop photos were cropped from a phone photo with metadata (including GPS) stripped; strip metadata from any new product photo the same way (`magick in.jpg -strip out.jpg`).
 
 ---
 

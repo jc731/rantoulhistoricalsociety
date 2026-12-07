@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Visit', href: '/visit' },
   { label: 'Exhibits', href: '/exhibits' },
   { label: 'Support', href: '/support' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Volunteer', href: '/volunteer' },
 ];
 ---
@@ -17,7 +18,7 @@ const navItems = [
       {contact.name}
     </a>
 
-    <!-- Desktop nav: shown at lg (≥1024px). 6 items + long brand text need the room. -->
+    <!-- Desktop nav: shown at lg (≥1024px). 7 items + long brand text need the room; check 1024px before adding more. -->
     <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
       {navItems.map((item) => (
         <a

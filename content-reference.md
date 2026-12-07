@@ -110,3 +110,18 @@ Ways to support the Society include:
 * Square payment links (if physical POS is used)
 
 These should be treated as **Phase 2+ features** and not required for initial launch.
+---
+
+## Shop (Chanute Memorabilia)
+
+**Source:** email from the Society, Dec 2026: "The coin is $10…Coffee Mug $10..Shot Glass $5. These items do not include shipping. Pls add to our site."
+
+`scripts/check-shop.mjs` reads this table and fails the build if `src/data/shop.ts` or the built `/shop` page disagree with it. Prices are whole dollars, shipping not included.
+
+| id | Item | Price |
+|----|------|-------|
+| coin | Chanute AFB Golden Anniversary Coin | $10 |
+| mug | Chanute "End of an Era" Coffee Mug | $10 |
+| shot-glass | Chanute Shot Glass | $5 |
+
+**Checkout:** Stripe Payment Links, pending setup of the Society's Stripe account. Until then the page shows "Call to order." Shipping is charged at checkout (USPS), and pickup at the museum is free.

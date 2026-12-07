@@ -6,7 +6,7 @@ import { exhibits } from '../data/exhibits';
 import { getImageAssets, getPublicImageUrl } from '../data/image-assets';
 
 const galleryImages = getImageAssets().filter(
-  (img) => img.category !== 'Facilities'
+  (img) => img.category !== 'Facilities' && img.category !== 'Shop'
 );
 
 function parseDims(dimensions: string): { w: number; h: number } {

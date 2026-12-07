@@ -63,6 +63,30 @@
       "category": "Everyday Life",
       "alt_text": "A museum display of a vintage print shop featuring a cast iron potbelly stove.",
       "description": "Vintage print shop exhibit with a potbelly stove, evoking early Rantoul commercial life."
+    },
+    {
+      "file_name": "chanute-air-force-base-50th-anniversary-coin.jpg",
+      "dimensions": "800x800",
+      "file_size": "76.55KB",
+      "category": "Shop",
+      "alt_text": "A bronze-toned coin in a clear plastic sleeve, reading Chanute Air Force Base, 50 Years, 1917-1967, Golden Anniversary.",
+      "description": "Chanute AFB Golden Anniversary coin, sold in the museum shop."
+    },
+    {
+      "file_name": "chanute-air-force-base-shot-glass-rantoul.jpg",
+      "dimensions": "800x800",
+      "file_size": "65.12KB",
+      "category": "Shop",
+      "alt_text": "A clear shot glass printed in blue with the Chanute logo, We Sustain The Wings, 1917-1993, Rantoul, Illinois.",
+      "description": "Chanute shot glass, sold in the museum shop."
+    },
+    {
+      "file_name": "chanute-memorabilia-coin-mug-shot-glass.jpg",
+      "dimensions": "1600x1200",
+      "file_size": "123.24KB",
+      "category": "Shop",
+      "alt_text": "A Chanute Golden Anniversary coin, an End of an Era coffee mug, and a Chanute shot glass on a white table.",
+      "description": "The three Chanute items sold in the museum shop: coin, coffee mug, and shot glass."
     }
   ]
 }

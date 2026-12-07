@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { contact } from '../data/contact';
+import { shopItems, SHOP_GROUP_IMAGE, isCheckoutPending } from '../data/shop';
+import { getImageAssetByFileName, getPublicImageUrl } from '../data/image-assets';
+
+function assetFor(fileName: string) {
+  const asset = getImageAssetByFileName(fileName);
+  if (!asset) throw new Error(`shop: image "${fileName}" is not in image-assets.json`);
+  return asset;
+}
+
+const groupImage = assetFor(SHOP_GROUP_IMAGE);
+const items = shopItems.map((item) => ({ ...item, asset: assetFor(item.image), pending: isCheckoutPending(item) }));
+const anyPending = items.some((i) => i.pending);
+const tel = `tel:${contact.phone.number.replace(/\D/g, '')}`;
+
+const btn =
+  'inline-flex w-full items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+---
+
+<BaseLayout
+  title="Shop"
+  description="Chanute Air Force Base memorabilia from the Rantoul Historical Society: a Golden Anniversary coin, an End of an Era coffee mug, and a shot glass. Purchases support the museum."
+>
+  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+    <div class="mx-auto max-w-3xl">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Museum Shop</h1>
+      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+        Chanute Air Force Base memorabilia from the Rantoul Historical Society. Every purchase supports the museum.
+      </p>
+    </div>
+  </header>
+
+  <Section id="items" title="Chanute Memorabilia">
+    <figure class="mb-8">
+      <img
+        src={getPublicImageUrl(groupImage.file_name)}
+        alt={groupImage.alt_text}
+        width="1600"
+        height="1200"
+        class="rounded-lg w-full h-56 md:h-96 object-cover object-[center_35%]"
+        decoding="async"
+      />
+    </figure>
+
+    <p class="text-[var(--color-ink-muted)] mb-8 max-w-2xl">
+      Prices do not include shipping. You can have your order shipped, or pick it up for free at the museum during open hours.
+    </p>
+
+    <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3" role="list">
+      {items.map((item) => (
+        <li data-shop-item={item.id} class="card-accent flex flex-col rounded-lg border border-[var(--color-paper-dark)] bg-white shadow-sm overflow-hidden">
+          <img
+            src={getPublicImageUrl(item.asset.file_name)}
+            alt={item.asset.alt_text}
+            width="800"
+            height="800"
+            class="aspect-square w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-heading text-lg font-semibold text-[var(--color-ink)]">{item.name}</h3>
+            <p class="mt-1 text-[var(--color-ink)]">
+              <span class="text-xl font-semibold" data-shop-price={item.id}>${item.price}</span>
+              <span class="text-sm text-[var(--color-ink-muted)]"> plus shipping</span>
+            </p>
+            <p class="mt-2 mb-5 flex-1 text-sm text-[var(--color-ink-muted)]">{item.description}</p>
+            {item.pending ? (
+              <a href={tel} data-shop-call class={`${btn} border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent-light)]`}>
+                Call to order
+              </a>
+            ) : (
+              <a href={item.checkout_url} data-shop-checkout class={`${btn} bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]`}>
+                Buy now<span class="sr-only">: {item.name}, ${item.price}</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    {anyPending && (
+      <p class="mt-6 text-sm text-[var(--color-ink-muted)] max-w-2xl">
+        Online ordering is coming soon. For now, call <a href={tel} class="text-[var(--color-accent)] hover:underline">{contact.phone.number}</a> to order, or buy in person at the museum.
+      </p>
+    )}
+  </Section>
+
+  <Section id="shipping-pickup" title="Shipping & Pickup" narrow>
+    <ul class="list-disc pl-6 space-y-2 text-[var(--color-ink-muted)]">
+      <li><strong class="text-[var(--color-ink)]">Shipping:</strong> shipped by USPS within the U.S. You'll choose shipping and see its cost at checkout.</li>
+      <li>
+        <strong class="text-[var(--color-ink)]">Free pickup:</strong> pick up at the museum, {contact.address.line}. {contact.hoursNote}
+      </li>
+    </ul>
+  </Section>
+</BaseLayout>
