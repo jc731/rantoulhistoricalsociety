@@ -11,7 +11,7 @@ The website of the Rantoul Historical Society & Museum: a fast, accessible stati
 ```bash
 pnpm install    # Node 24 (Netlify's version); pnpm version is pinned in package.json
 pnpm dev        # dev server → http://localhost:4321  (runs in the background; stop with: pnpm exec astro dev stop)
-pnpm build      # static build → dist/, then runs scripts/check-shop.mjs
+pnpm build      # static build → dist/, then runs scripts/check-shop.mjs and scripts/check-no-todo.mjs
 pnpm preview    # serve dist/ locally
 ```
 
@@ -98,7 +98,7 @@ In person only, as free-will donations. An online option is planned; see [Future
 
 - **Source of truth for copy:** `content-reference.md`.
 - **Don't invent historical facts.** For product copy, describe only what's printed on the item.
-- **Missing information never shows on the live site.** Use an HTML comment (`<!-- TODO: … -->`) or a `TODO_…` value in a data file that the page detects and falls back from, as membership and the shop do. Visible TODOs were removed before launch (commit `fe8d44e`).
+- **Missing information never reaches a published page.** Use an Astro comment (`{/* TODO: … */}`), which is stripped at build, or a `TODO_…` value in a data file that the page detects and falls back from, as membership and the shop do. Don't use HTML comments (`<!-- … -->`): they ship in the page source. `pnpm build` runs `scripts/check-no-todo.mjs`, which fails if a TODO appears in any built page outside a `<script>`.
 - **Contact details, address and hours** have a single source: `src/data/contact.ts`. The header, footer, Visit, Support and Shop all read from it.
 
 ---
@@ -134,7 +134,8 @@ src/
   pages/        one file per route (see Pages)
   styles/       global.css: Tailwind and design tokens
 scripts/
-  check-shop.mjs  post-build check for /shop
+  check-shop.mjs     post-build check for /shop
+  check-no-todo.mjs  post-build check: no TODO in published pages
 public/
   service-worker.js, manifest.webmanifest, icons/   PWA (see Deployment)
 content-reference.md  copy source of truth (and shop prices)

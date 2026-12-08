@@ -18,7 +18,7 @@ const navItems = [
       {contact.name}
     </a>
 
-    <!-- Desktop nav: shown at lg (≥1024px). 7 items + long brand text need the room; check 1024px before adding more. -->
+    {/* Desktop nav: shown at lg (≥1024px). 7 items + long brand text need the room; check 1024px before adding more. */}
     <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
       {navItems.map((item) => (
         <a
@@ -30,7 +30,7 @@ const navItems = [
       ))}
     </nav>
 
-    <!-- Hamburger: shown below lg (<1024px) -->
+    {/* Hamburger: shown below lg (<1024px) */}
     <button
       type="button"
       id="nav-toggle"
@@ -48,7 +48,7 @@ const navItems = [
     </button>
   </div>
 
-  <!-- Mobile nav panel -->
+  {/* Mobile nav panel */}
   <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-[var(--color-paper-dark)] px-4 sm:px-6 pb-4">
     <ul class="flex flex-col gap-1 pt-2">
       {navItems.map((item) => (

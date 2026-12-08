@@ -63,14 +63,13 @@ const ageOptions = [
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       class="space-y-6"
-      novalidate
     >
       <input type="hidden" name="form-name" value="volunteer" />
       <p class="hidden" aria-hidden="true">
         <label>Do not fill this out: <input name="bot-field" /></label>
       </p>
 
-      <!-- Name -->
+      {/* Name */}
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="vol-first-name" class={label}>
@@ -86,7 +85,7 @@ const ageOptions = [
         </div>
       </div>
 
-      <!-- Contact -->
+      {/* Contact */}
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="vol-email" class={label}>
@@ -102,7 +101,7 @@ const ageOptions = [
         </div>
       </div>
 
-      <!-- Age range -->
+      {/* Age range */}
       <fieldset>
         <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
           Age range <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
@@ -123,7 +122,7 @@ const ageOptions = [
         </div>
       </fieldset>
 
-      <!-- Availability -->
+      {/* Availability */}
       <fieldset>
         <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
           Availability <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
@@ -142,7 +141,7 @@ const ageOptions = [
         </p>
       </fieldset>
 
-      <!-- Areas of interest -->
+      {/* Areas of interest */}
       <fieldset>
         <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
           Areas of interest <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
@@ -161,7 +160,7 @@ const ageOptions = [
         </p>
       </fieldset>
 
-      <!-- Experience -->
+      {/* Experience */}
       <div>
         <label for="vol-experience" class={label}>
           Relevant experience or skills <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
@@ -175,7 +174,7 @@ const ageOptions = [
         ></textarea>
       </div>
 
-      <!-- Referral -->
+      {/* Referral */}
       <div>
         <label for="vol-referral" class={label}>
           How did you hear about us? <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
@@ -211,23 +210,23 @@ const ageOptions = [
 
       const availChecked = form.querySelectorAll('input[name="availability"]:checked').length > 0;
       if (!availChecked) {
-        availabilityError.hidden = false;
+        availabilityError.classList.remove('hidden');
         valid = false;
       } else {
-        availabilityError.hidden = true;
+        availabilityError.classList.add('hidden');
       }
 
       const interestChecked = form.querySelectorAll('input[name="areas-of-interest"]:checked').length > 0;
       if (!interestChecked) {
-        interestError.hidden = false;
+        interestError.classList.remove('hidden');
         valid = false;
       } else {
-        interestError.hidden = true;
+        interestError.classList.add('hidden');
       }
 
       if (!valid) {
         e.preventDefault();
-        const firstError = form.querySelector('[role="alert"]:not([hidden])');
+        const firstError = form.querySelector('[role="alert"]:not(.hidden)');
         if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });

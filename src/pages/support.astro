@@ -37,7 +37,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     </ul>
   </Section>
 
-  <!-- Tier info cards -->
+  {/* Tier info cards */}
   <Section title="Be a part of preserving Rantoul's history!" id="membership">
     <p class="text-[var(--color-ink-muted)] mb-6 max-w-2xl">
       Membership directly supports the museum's day-to-day work: caring for artifacts, sharing stories with visitors, and keeping local history accessible. When you join, you're helping ensure that the people, places, and moments that shaped Rantoul stay part of the community's story.
@@ -65,7 +65,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     </div>
   </Section>
 
-  <!-- Membership sign-up form -->
+  {/* Membership sign-up form */}
   <Section title="Join the Society" id="join">
     <p class="text-[var(--color-ink-muted)] mb-8 max-w-2xl">
       {paypalPending
@@ -81,14 +81,13 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       class="max-w-2xl space-y-6"
-      novalidate
     >
       <input type="hidden" name="form-name" value="membership" />
       <p class="hidden" aria-hidden="true">
         <label>Do not fill this out: <input name="bot-field" /></label>
       </p>
 
-      <!-- Name -->
+      {/* Name */}
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="mem-first-name" class={lbl}>
@@ -104,7 +103,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         </div>
       </div>
 
-      <!-- Contact -->
+      {/* Contact */}
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="mem-email" class={lbl}>
@@ -120,7 +119,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         </div>
       </div>
 
-      <!-- Address -->
+      {/* Address */}
       <div>
         <label for="mem-street" class={lbl}>
           Street address <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
@@ -148,7 +147,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         </div>
       </div>
 
-      <!-- Tier radio cards -->
+      {/* Tier radio cards */}
       <fieldset>
         <legend class="text-sm font-medium text-[var(--color-ink)] mb-3">
           Membership tier <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
@@ -174,7 +173,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         </div>
       </fieldset>
 
-      <!-- Referral -->
+      {/* Referral */}
       <div>
         <label for="mem-referral" class={lbl}>
           How did you hear about us? <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
@@ -186,6 +185,9 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         Required fields marked <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>.{paypalPending ? "" : " After submitting, you'll be taken to PayPal to complete payment for your selected tier."}
       </p>
 
+      <p id="membership-error" class="hidden text-sm text-red-700" role="alert">
+        Sorry, your sign-up didn't go through. Please try again, or call <a href={`tel:${contact.phone.number.replace(/\D/g, '')}`} class="underline">{contact.phone.number}</a> and we'll get you set up.
+      </p>
       <button
         id="membership-submit"
         type="submit"
@@ -226,12 +228,12 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       Financial contributions help preserve local history and keep the museum accessible to everyone. Free-will donations are gratefully accepted when you visit.
     </p>
     <p class="text-[var(--color-ink-muted)] mb-4">
-      <!-- TODO: Add PayPal Donate button here when client provides PayPal account info. -->
+      {/* TODO: Add PayPal Donate button here when client provides PayPal account info. */}
       <strong class="text-[var(--color-ink)]">Online giving coming soon</strong> — we'll be adding a PayPal donate option shortly.
     </p>
     <p class="text-sm text-[var(--color-ink-muted)]">
       The Rantoul Historical Society is a nonprofit organization. Contributions may be tax-deductible to the extent allowed by law.
-      <!-- TODO: Confirm 501(c)(3) status language with client before launch. -->
+      {/* TODO: Confirm 501(c)(3) status language with client before launch. */}
     </p>
   </Section>
 </BaseLayout>
@@ -240,7 +242,9 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
   (function () {
     const form = document.getElementById('membership-form');
     const submitBtn = document.getElementById('membership-submit');
-    if (!form || !submitBtn) return;
+    const submitError = document.getElementById('membership-error');
+    if (!form || !submitBtn || !submitError) return;
+    const submitLabel = submitBtn.textContent;
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -249,24 +253,34 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       const tierId = selected ? selected.value : null;
       const paypalUrl = tierId ? paypalUrlMap[tierId] : null;
 
+      submitError.classList.add('hidden');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting…';
 
+      let saved = false;
       try {
         const formData = new FormData(form);
-        await fetch('/', {
+        const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(formData).toString(),
         });
+        saved = res.ok;
       } catch {
-        // Network failure — proceed to PayPal anyway if URL is ready
+        saved = false;
       }
 
       if (paypalUrl && !paypalUrl.startsWith('TODO')) {
+        // PayPal records the payer, so continue to payment even if saving the form failed.
         window.location.href = paypalUrl;
-      } else {
+      } else if (saved) {
         window.location.href = '/thank-you?type=membership-pending';
+      } else {
+        // Without PayPal, the form submission is the only record: don't claim success.
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+        submitError.classList.remove('hidden');
+        submitError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
   })();
