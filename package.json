@@ -9,13 +9,13 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^5.0.0",
+    "astro": "^7.4.14",
     "photoswipe": "^5.4.4"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.0.0"
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.21.0"
 }

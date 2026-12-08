@@ -17,6 +17,11 @@ export default defineConfig({
 
   site: 'https://www.rantoulhistoricalsociety.org',
 
+  // Astro 7 changed the default to 'jsx' whitespace handling, which drops the
+  // space between inline elements on a line break (e.g. "you —give us a call" on
+  // /visit). Keep the pre-7 behavior.
+  compressHTML: true,
+
   image: {
     service: passthroughImageService(),
   },
