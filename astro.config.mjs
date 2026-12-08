@@ -1,8 +1,9 @@
 import { defineConfig, passthroughImageService } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
-import netlify from '@astrojs/netlify';
 import sitemap from '@astrojs/sitemap';
 
+// Fully static site: Netlify publishes dist/ as-is (forms, 404.html and headers
+// are handled by Netlify itself; see netlify.toml). No adapter needed.
 export default defineConfig({
   integrations: [
     sitemap({
@@ -19,6 +20,4 @@ export default defineConfig({
   image: {
     service: passthroughImageService(),
   },
-
-  adapter: netlify(),
 });

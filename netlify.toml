@@ -1,3 +1,13 @@
 [build]
   command = "pnpm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Astro's hashed build assets never change content under the same name.
+# (Formerly emitted by the @astrojs/netlify adapter, removed as the site is fully static.)
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

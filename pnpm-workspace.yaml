@@ -1,13 +1,7 @@
-# Newer pnpm (verified on 12.21) reads allowBuilds; older pnpm (e.g. Netlify) reads onlyBuiltDependencies.
+# Newer pnpm (verified on 12.21) reads allowBuilds; older pnpm reads onlyBuiltDependencies.
 allowBuilds:
-  '@parcel/watcher': true
   esbuild: true
-  netlify: true
   sharp: true
-  unix-dgram: true
 onlyBuiltDependencies:
-  - '@parcel/watcher'
   - esbuild
-  - netlify
   - sharp
-  - unix-dgram
