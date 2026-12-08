@@ -48,6 +48,7 @@ Primary focus: steps 1–2. Soft calls to action for 3, light framing for 4.
 | `/newsletter` | Newsletter sign-up (the same form is also on Support) | Not linked |
 | `/thank-you` | Confirmation after a form or order; message chosen by `?type=` | Form redirects |
 | `404` | Not-found page (`dist/404.html`, served by Netlify) | — |
+| `/offline` | Shown by the service worker when a visitor has no connection; `noindex`, not in the sitemap | Service worker |
 
 **Navigation:** a sticky header with seven items, which collapses to a hamburger menu below the `lg` breakpoint (1024px). The footer shows the address, contact details, hours and Facebook. Before adding a nav item, check that the header still fits at 1024px.
 
@@ -134,6 +135,8 @@ src/
   styles/       global.css: Tailwind and design tokens
 scripts/
   check-shop.mjs  post-build check for /shop
+public/
+  service-worker.js, manifest.webmanifest, icons/   PWA (see Deployment)
 content-reference.md  copy source of truth (and shop prices)
 image-assets.json     image registry
 netlify.toml          build command, Node version, cache headers
@@ -162,6 +165,8 @@ netlify.toml          build command, Node version, cache headers
   - `Cache-Control: immutable` for the hashed `/_astro/*` assets.
 - **pnpm:** `packageManager` in `package.json` pins the pnpm version, so Netlify installs with the same version that writes `pnpm-lock.yaml`.
 - **No adapter:** the site is fully static. The `@astrojs/netlify` adapter was removed in Dec 2026 because the only thing it produced was the cache header, which now lives in `netlify.toml`.
+- **Installable app (PWA):** `public/manifest.webmanifest`, icons in `public/icons/`, and `public/service-worker.js`, which `BaseLayout` registers. The service worker sends every request to the network and caches only `/offline/`, so it can never serve stale hours or prices. `netlify.toml` serves it with `Cache-Control: no-cache`. If you change `/offline`, bump `VERSION` in the service worker.
+- **Lighthouse:** the `@netlify/plugin-lighthouse` build plugin (set in the Netlify UI) scores each deploy. Find the scores with `netlify api getDeploy --data '{"deploy_id":"<id>"}'` (field `lighthouse`).
 - **Analytics:** Cloudflare Web Analytics, a script in `BaseLayout.astro`, independent of the host.
 - **Check a deploy without the dashboard:** `netlify api listSiteDeploys --data '{"site_id":"895127dd-b6e3-4d41-b760-754f0d928360","per_page":3}'`.
 

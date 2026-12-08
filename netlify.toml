@@ -7,6 +7,12 @@
 
 # Astro's hashed build assets never change content under the same name.
 # (Formerly emitted by the @astrojs/netlify adapter, removed as the site is fully static.)
+# The service worker must be re-checked on every visit so updates reach browsers.
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]
