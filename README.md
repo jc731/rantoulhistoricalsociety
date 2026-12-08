@@ -1,147 +1,196 @@
 # Rantoul Historical Society — Website
 
-A modern, fast, accessible static site for the Rantoul Historical Society & Museum. Built with **Astro** (static-first, component-driven) to emphasize local history and encourage visits and support without feeling pushy.
+The website of the Rantoul Historical Society & Museum: a fast, accessible static site built with **Astro** and **Tailwind**. It aims to get people interested in local history and get them through the museum door, and to invite support without feeling pushy.
+
+**Live:** https://rantoulhistoricalsociety.org. Hosted on Netlify (site `rantoulhistory`), which deploys every push to `master`.
 
 ---
 
-## Purpose & Funnel Goals
+## Quick start
+
+```bash
+pnpm install    # Node 24 (Netlify's version); pnpm version is pinned in package.json
+pnpm dev        # dev server → http://localhost:4321  (runs in the background; stop with: pnpm exec astro dev stop)
+pnpm build      # static build → dist/, then runs scripts/check-shop.mjs
+pnpm preview    # serve dist/ locally
+```
+
+If your machine has libvips installed system-wide, sharp tries to compile from source and fails during install. Use `SHARP_IGNORE_GLOBAL_LIBVIPS=1 pnpm install` instead.
+
+---
+
+## Purpose & funnel goals
 
 The site is designed to move visitors through:
 
-1. **Get interested** — Story and museum appeal
-2. **Get them to visit** — Location, hours, what to expect
-3. **Encourage support (one-time)** — Subtle but visible
-4. **Allude to recurring support** — Membership/donations as future/optional, not aggressive
+1. **Get interested** — story and museum appeal
+2. **Get them to visit** — location, hours, what to expect
+3. **Encourage support (one-time)** — subtle but visible
+4. **Allude to recurring support** — membership and donations as optional, not aggressive
 
-Primary focus: steps 1–2. Soft CTAs for 3, light framing for 4.
-
----
-
-## Sitemap & Navigation
-
-| Route     | Purpose |
-|----------|---------|
-| `/`      | Home — hero, why we matter, what you’ll see, plan a visit, soft support CTA |
-| `/about` | About / Mission — who we are, mission, vision, what we do, our museum |
-| `/visit` | Visit — hours, location, admission |
-| `/exhibits` | Exhibits overview (placeholder-friendly; future expansion) |
-| `/events` | Events list (placeholder; future CMS) |
-| `/support` | Support — membership, volunteering, donations (incl. in-person + planned online) |
-| `/shop` | Museum shop — Chanute memorabilia (coin, mug, shot glass); Stripe Payment Links, "Call to order" until they exist |
-| `/contact` | Contact — form or contact details |
-
-**Navigation:** Simple, persistent header nav plus footer with address, contact, and Facebook link.
+Primary focus: steps 1–2. Soft calls to action for 3, light framing for 4.
 
 ---
 
-## Brand & Visual Guidelines
+## Pages
 
-*Inferred from the current site (rantoulhistoricalsociety.org); refine with stakeholders as needed.*
+| Route | Purpose | Linked from |
+|-------|---------|-------------|
+| `/` | Home — hero, why we matter, what you'll see, plan a visit, soft support CTA | Nav |
+| `/about` | Who we are, mission, history, our museum | Nav |
+| `/about/library-grant` | Library grant project (copy pending; see the HTML-comment TODOs) | About |
+| `/staff` | Staff and volunteers | About |
+| `/visit` | Hours, location, admission | Nav, footer |
+| `/exhibits` | Exhibit themes and a photo gallery with a PhotoSwipe lightbox | Nav |
+| `/support` | Membership sign-up, volunteering, newsletter, donations | Nav |
+| `/shop` | Chanute memorabilia: coin, mug, shot glass. See [Shop](#shop) | Nav |
+| `/volunteer` | Volunteer application | Nav, Staff, Support |
+| `/newsletter` | Newsletter sign-up (the same form is also on Support) | Not linked |
+| `/thank-you` | Confirmation after a form or order; message chosen by `?type=` | Form redirects |
+| `404` | Not-found page (`dist/404.html`, served by Netlify) | — |
 
-- **Vibe:** Simple, classic, archival — calm and trustworthy, not flashy.
-- **Palette (approximate):**
-  - **Background:** Warm neutrals (paper/cream).
-  - **Text:** Dark ink.
-  - **Accent:** One accent color from current site feel, used sparingly for links and buttons.
-- **Typography:**
-  - **Headings:** Readable serif or semi-serif (museum/history feel).
-  - **Body:** Clean sans-serif.
-- **Imagery:** Prominent photography; use the centralized image registry (`image-assets.json`) for alt text and captions. Do not invent historical context.
-
----
-
-## Content Sources & Editing Workflow
-
-- **Source of truth for copy:** `content-reference.md` at the project root.
-  - Do **not** invent historical facts.
-  - Missing info (hours, board names, exhibit names, etc.) → use clear `TODO:` placeholders in copy or code.
-- **Images:** `image-assets.json` at the project root is the authoritative registry.
-  - Fields: `file_name`, `dimensions`, `file_size`, `category`, `alt_text`, `description`.
-  - Components must use this file for `alt_text` and optional captions; do not hardcode.
-  - **Home banner:** Use only assets that exist in the registry and in `src/images`. The home hero/banner is defined by `HOME_BANNER_FILE_NAME` in `src/data/image-assets.ts` (currently the Facilities building exterior). Do not reference non-existent ids (e.g. `home-banner-slide`); use the registry’s `file_name` values.
-- **Structured data:** Exhibits and events live in `src/data/` (placeholder lists). Contact info is a single source in `src/data/` for reuse across layout and contact page.
+**Navigation:** a sticky header with seven items, which collapses to a hamburger menu below the `lg` breakpoint (1024px). The footer shows the address, contact details, hours and Facebook. Before adding a nav item, check that the header still fits at 1024px.
 
 ---
 
-## Project Structure (High Level)
+## Forms & payments
 
-```
-src/
-  components/     # Astro components (Layout, Header, Footer, Hero, Section, Card, Callout, Button, MetaHead)
-  data/           # contact.ts, exhibits.ts, events.ts; image registry loaded from root image-assets.json
-  images/         # Museum photography (reference image-assets.json for metadata)
-  layouts/        # BaseLayout.astro
-  pages/          # One file per route (index, about, visit, exhibits, events, support, contact)
-  styles/         # Global CSS and design tokens
-content-reference.md   # Copy source of truth
-image-assets.json     # Image registry (alt, description, category)
-```
+### Netlify Forms
+
+Three forms are plain HTML with `data-netlify="true"` and a honeypot field. Netlify detects them in the published HTML, so they don't need server code. A Netlify email notification fires on each submission.
+
+| Form name | Where | After submit |
+|-----------|-------|--------------|
+| `membership` | `/support` | PayPal for the chosen tier, or `/thank-you?type=membership-pending` while the PayPal links are unset |
+| `volunteer` | `/volunteer` | `/thank-you` |
+| `newsletter` | `NewsletterForm` component on `/support` and `/newsletter` | `/thank-you` |
+
+Netlify stores submissions under the form's field names. Renaming a field changes the stored data, so do it on purpose.
+
+### Membership (PayPal, pending)
+
+The tiers and prices are in `src/data/membership.ts`. Each tier has a `paypal_url`. All four are still `TODO_PAYPAL_URL_*`, so the form collects details and the Society follows up by phone or email. To go live, set the URLs; no code change is needed.
+
+### Shop (Stripe, pending)
+
+Items, prices, images and checkout links are in `src/data/shop.ts`. The prices are recorded, with their source (the Society's email), in the Shop table in `content-reference.md`.
+
+- **Pending:** while an item's `checkout_url` is `TODO_STRIPE_LINK_*`, its card shows **Call to order** with the museum phone number.
+- **To go live:** create the Stripe Payment Links and replace each `TODO_STRIPE_LINK_*` value. On each link:
+  - collect a US shipping address
+  - offer shipping rates for USPS plus $0 museum pickup
+  - redirect to `/thank-you?type=order` after payment
+- **Build check:** `pnpm build` runs `scripts/check-shop.mjs`, which fails the build if:
+  - the built `/shop` page disagrees with the content-reference price table
+  - a card is missing "plus shipping"
+  - a buy link isn't a `https://buy.stripe.com/` Payment Link
+  - an image is missing from the registry or from `dist/images`
+- **Not checked by code:** that each Stripe price matches the page, and that the shipping rates match USPS. Check both by hand before launch.
+
+### Donations
+
+In person only, as free-will donations. An online option is planned; see [Future enhancements](#future-enhancements).
 
 ---
 
-## Development
+## Content rules
 
-- **Package manager:** pnpm (preferred).
-- **Commands:**
-  - `pnpm install` — install dependencies
-  - `pnpm dev` — start dev server
-  - `pnpm build` — production build
-  - `pnpm preview` — preview production build
+- **Source of truth for copy:** `content-reference.md`.
+- **Don't invent historical facts.** For product copy, describe only what's printed on the item.
+- **Missing information never shows on the live site.** Use an HTML comment (`<!-- TODO: … -->`) or a `TODO_…` value in a data file that the page detects and falls back from, as membership and the shop do. Visible TODOs were removed before launch (commit `fe8d44e`).
+- **Contact details, address and hours** have a single source: `src/data/contact.ts`. The header, footer, Visit, Support and Shop all read from it.
 
 ---
 
 ## Images
 
-Images in `src/images/` are used with the registry in `image-assets.json` for alt text and captions. Served from `public/images/` at `/images/{file_name}` so URLs are stable.
+- **Registry:** `image-assets.json` is authoritative. Its fields are `file_name`, `dimensions`, `file_size`, `category`, `alt_text` and `description`. Pages read alt text and captions from it; don't hardcode them.
+- **Files:** each image is committed in **both** `src/images/` and `public/images/`. Pages reference `/images/<file_name>`, so a missing file in `public/images/` won't fail the build, except on `/shop`, which the shop check covers.
+- **Category decides where an image appears:**
+  - The Exhibits gallery shows every category except `Facilities` and `Shop`.
+  - The home banner is `HOME_BANNER_FILE_NAME` in `src/data/image-assets.ts` (the building exterior).
+  - Shop images use category `Shop`.
+- **Image service:** passthrough (`passthroughImageService()`), so images are served as committed. Resize and compress them before adding.
+- **Photos from phones:** strip the metadata, which can include GPS, before committing: `magick in.jpg -strip out.jpg`.
 
-**Reconciliation (image-assets.json ↔ src/images):**
+---
 
-| In image-assets.json | In src/images | Used for |
-|---------------------|---------------|----------|
-| rantoul-historical-society-museum-building-exterior.jpg | ✓ | **Home banner** (hero + “What you’ll see”) |
-| rantoul-historical-society-one-room-schoolhouse-exhibit.jpg | ✓ | Available |
-| chanute-air-force-base-commemorative-mug-rantoul.jpg | ✓ | Available |
-| illinois-central-railroad-museum-display-rantoul.jpg | ✓ | Available |
-| rantoul-agricultural-history-plows-exhibit.jpg | ✓ | Available |
-| cyclone-mechanical-horse-ride-rantoul-museum.jpg | ✓ | Available |
-| vintage-magneto-wall-telephones-collection.jpg | ✓ | Available |
-| chanute-air-force-base-50th-anniversary-coin.jpg | ✓ | `/shop` (category `Shop`, kept out of the Exhibits gallery) |
-| chanute-air-force-base-shot-glass-rantoul.jpg | ✓ | `/shop` (category `Shop`) |
-| chanute-memorabilia-coin-mug-shot-glass.jpg | ✓ | `/shop` group photo (category `Shop`) |
-| — | vintage-print-shop-potbelly-stove-museum.jpg | **Not in registry** — add to `image-assets.json` if you want to use it on the site |
+## Project structure
 
-All site images must be listed in `image-assets.json` and exist in `src/images/`; copies are placed in `public/images/` at build. The project uses Astro’s passthrough image service (no Sharp dependency). To enable build-time image optimization (resize, WebP, etc.), install `sharp` and remove the `image.service: passthroughImageService()` option from `astro.config.mjs`.
+```
+src/
+  components/   Header, Footer, Hero, Section, Card, Callout, MetaHead, NewsletterForm
+                (Button and OptimizedImage are currently unused)
+  data/         contact.ts      single source for address, phone, email, hours
+                exhibits.ts     exhibit themes
+                image-assets.ts registry helpers; HOME_BANNER_FILE_NAME
+                membership.ts   tiers, prices, PayPal links
+                shop.ts         shop items, prices, Stripe links
+                site.ts         site title, tagline
+                staff.ts        staff list
+  images/       photography (mirrored in public/images/)
+  layouts/      BaseLayout.astro: <head>, header, footer, Cloudflare Web Analytics
+  pages/        one file per route (see Pages)
+  styles/       global.css: Tailwind and design tokens
+scripts/
+  check-shop.mjs  post-build check for /shop
+content-reference.md  copy source of truth (and shop prices)
+image-assets.json     image registry
+netlify.toml          build command, Node version, cache headers
+```
+
+---
+
+## Brand & visual guidelines
+
+- **Vibe:** simple, classic, archival. Calm and trustworthy, not flashy.
+- **Colors** (tokens in `src/styles/global.css`):
+  - paper `#f8f6f2` / `#ebe7df`
+  - ink `#1a1a1a` / muted `#4a4a4a`
+  - accent brown `#6b4e3d`, for links and buttons
+  - secondary accent amber `#b45309`, for section rules and small highlights
+- **Typography:** serif headings for a museum feel, clean sans-serif body.
+- **Imagery:** prominent photography, with alt text and captions from the registry.
 
 ---
 
 ## Deployment
 
-Deployment target is not fixed yet. Options that fit the stack:
-
-- **Cloudflare Pages** (static) — recommended for free tier and performance.
-- **Netlify** — alternative static host.
-- **Any static host** — export is standard static HTML/CSS/JS.
-
-Configure the chosen platform to build from the repo with `pnpm build` and publish the `dist/` output.
-
----
-
-## Shop
-
-Items and checkout links live in `src/data/shop.ts`; prices are recorded, with their source, in the Shop table in `content-reference.md`. `pnpm build` runs `scripts/check-shop.mjs` after `astro build`, and it fails the build if the built `/shop` page disagrees with that table, a card is missing "plus shipping", a buy link is not a `https://buy.stripe.com/` Payment Link, or an image is missing from the registry or `dist/images`.
-
-To go live: create the Stripe Payment Links (collect shipping address; shipping rates for USPS and $0 pickup; after payment redirect to `/thank-you?type=order`) and replace each `TODO_STRIPE_LINK_*` value. No other change needed.
-
-Shop photos were cropped from a phone photo with metadata (including GPS) stripped; strip metadata from any new product photo the same way (`magick in.jpg -strip out.jpg`).
+- **Host:** Netlify builds from GitHub on every push to `master`. Its build command is `pnpm run build` and it publishes `dist/`. A failed build doesn't replace the live site.
+- **`netlify.toml`** sets:
+  - `NODE_VERSION = "24"`. Astro 6+ needs Node 22.12 or later.
+  - `Cache-Control: immutable` for the hashed `/_astro/*` assets.
+- **pnpm:** `packageManager` in `package.json` pins the pnpm version, so Netlify installs with the same version that writes `pnpm-lock.yaml`.
+- **No adapter:** the site is fully static. The `@astrojs/netlify` adapter was removed in Dec 2026 because the only thing it produced was the cache header, which now lives in `netlify.toml`.
+- **Analytics:** Cloudflare Web Analytics, a script in `BaseLayout.astro`, independent of the host.
+- **Check a deploy without the dashboard:** `netlify api listSiteDeploys --data '{"site_id":"895127dd-b6e3-4d41-b760-754f0d928360","per_page":3}'`.
 
 ---
 
-## Future Enhancements
+## Maintenance: upgrading dependencies
 
-- **Online donations:** PayPal Donate, Stripe, Donorbox, or Square (see Support page and `content-reference.md`). Not implemented in initial launch; in-person donation guidance only.
-- **CMS:** Events (and optionally exhibits) backed by a headless CMS.
-- **Exhibit detail pages:** When exhibit list and copy are finalized.
-- **Board/officer list:** When provided; use a single data file or CMS.
+A passing build doesn't prove an upgrade is safe. The Astro 5 → 7 upgrade built cleanly but silently dropped visible spaces, e.g. "you —give us a call" on `/visit`. Before committing an upgrade:
+
+1. Build the current commit and keep a copy of `dist/` as a baseline.
+2. Upgrade and build.
+3. Compare the two builds page by page: rendered text, links, image `src` and `alt`, form names and fields, and sitemap URLs. Also take full-page screenshots at a phone width and a desktop width.
+4. Check the behavior: the hamburger menu, the `/thank-you?type=` messages, and the Exhibits lightbox.
+5. Run `pnpm audit`.
+
+Version notes:
+
+- **`compressHTML: true`** in `astro.config.mjs` keeps the pre-Astro-7 whitespace handling on purpose. Astro 7's default (`'jsx'`) drops spaces between inline elements.
+- **TypeScript stays on 5.x.** Nothing in the build runs it, so it's only for editor support. TS 7 is the native port; move to it once Astro's editor tooling supports it.
+- **The build-script allowlist** in `pnpm-workspace.yaml` (`esbuild`, `sharp`) is written in both the new and old pnpm formats.
+
+---
+
+## Future enhancements
+
+- **Online payments:** the shop is waiting on the Society's Stripe account. Membership and donations are waiting on PayPal links, and could move to the same Stripe account instead. Options considered for donations: PayPal Donate, Stripe, Donorbox, Square.
+- **Exhibit detail pages:** once the exhibit list and copy are final.
+- **Events:** no events page yet; add one if the Society wants to post events.
+- **Board/officer list:** when the Society provides it, as a single data file.
 
 ---
 
@@ -149,5 +198,5 @@ Shop photos were cropped from a phone photo with metadata (including GPS) stripp
 
 - Follow **org-controller MCP** guidance for workflow and framework usage.
 - Respect `mcp/preferences.json` for MCP behavior and tooling.
-- Accessibility: WCAG-minded (headings, contrast, focus, alt text).
-- SEO: Unique title and meta description per page; clean URLs; basic Local Organization / Museum schema where applicable.
+- **Accessibility:** WCAG-minded headings, contrast, focus states and alt text.
+- **SEO:** a unique title and meta description per page, clean URLs, and `@astrojs/sitemap`, which leaves out `/thank-you`.
