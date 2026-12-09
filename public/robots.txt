@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.rantoulhistoricalsociety.org/sitemap-index.xml
+Sitemap: https://rantoulhistoricalsociety.org/sitemap-index.xml
