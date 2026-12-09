@@ -25,10 +25,12 @@ The canonicals, `og:url`, `og:image`, the sitemap and `robots.txt` all point at 
 | D1 | Fixed in `f1a30f5` (bare domain in `site` and `robots.txt`); verified live |
 | D2 | Fixed: `5c94e45` pushed and deployed; verified live |
 | D3 | Fixed in `d548faa` (`--color-accent-2` #a14a08, lightbox counter #f59e0b); axe color-contrast 0 violations on all pages |
+| D4, D5, M2, M11, M12, M13 | Fixed in `5baa1a5` (404 title, dead prose classes, phone hero not downloaded, `contact.phone.href`, registry entry, README; TODO comments resolved or moved to README "Waiting on the Society") |
 | M1, M3, M8 | Fixed in `9be40ca` (astro:assets, `RegistryImage`, `public/images` removed). Phone image bytes on `/` 2,332 → 275 KiB, `/exhibits` 2,969 → 262 KiB |
-| M11 | Partly: the lightbox no longer reads `dimensions` (it uses image metadata); the registry entry still says "unknown" |
-| M13 | Partly: the `image-assets.ts` header is fixed; the README library-grant line is not |
-| Everything else | Open |
+| U1, M5 | Fixed in `778c281` (global CSS layered; 308 `[var(--color-*)]` → theme utilities) |
+| M4, M6, M7, M9, M10 | Fixed in `3cc2814` (trailing slashes + `check-links`, `PageHeader`, `Button`, `NetlifyForm`/`FormField` + `check-forms`, processed scripts) |
+| Found later | 404 page declared `/404/` canonical; fixed after review |
+| U2–U6 | Open (theoretical; triggers in the table below) |
 
 ## 3. Findings
 
