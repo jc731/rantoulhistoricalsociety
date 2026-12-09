@@ -21,7 +21,7 @@ const { title, ctaText, ctaHref, soft = false } = Astro.props;
   <h2 id="callout-heading" class="font-heading text-xl font-semibold mb-2">
     {title}
   </h2>
-  <div class="prose prose-inherit max-w-none mb-4">
+  <div class="mb-4">
     <slot />
   </div>
   {ctaText && ctaHref && (

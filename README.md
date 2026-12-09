@@ -38,7 +38,7 @@ Primary focus: steps 1–2. Soft calls to action for 3, light framing for 4.
 |-------|---------|-------------|
 | `/` | Home — hero, why we matter, what you'll see, plan a visit, soft support CTA | Nav |
 | `/about` | Who we are, mission, history, our museum | Nav |
-| `/about/library-grant` | Library grant project (copy pending; see the HTML-comment TODOs) | About |
+| `/about/library-grant` | Library grant acknowledgment (details pending; see [Waiting on the Society](#waiting-on-the-society)) | About |
 | `/staff` | Staff and volunteers | About |
 | `/visit` | Hours, location, admission | Nav, footer |
 | `/exhibits` | Exhibit themes and a photo gallery with a PhotoSwipe lightbox | Nav |
@@ -99,7 +99,16 @@ In person only, as free-will donations. An online option is planned; see [Future
 - **Source of truth for copy:** `content-reference.md`.
 - **Don't invent historical facts.** For product copy, describe only what's printed on the item.
 - **Missing information never reaches a published page.** Use an Astro comment (`{/* TODO: … */}`), which is stripped at build, or a `TODO_…` value in a data file that the page detects and falls back from, as membership and the shop do. Don't use HTML comments (`<!-- … -->`): they ship in the page source. `pnpm build` runs `scripts/check-no-todo.mjs`, which fails if a TODO appears in any built page outside a `<script>`.
-- **Contact details, address and hours** have a single source: `src/data/contact.ts`. The header, footer, Visit, Support and Shop all read from it.
+- **Contact details, address and hours** have a single source: `src/data/contact.ts`. The header, footer, Visit, Support and Shop all read from it. Use `contact.phone.href` for `tel:` links.
+- **Nonprofit status:** 501(c)(3), EIN 23-7427984, ruling date February 1975 (IRS data via ProPublica Nonprofit Explorer, checked 2026-12-09). Shown on Support.
+
+### Waiting on the Society
+
+Content we can't write without them. Keep this list here, not in page comments.
+
+- **Library grant page** (`src/pages/about/library-grant.astro`): the grant program's name (e.g. LSTA, or the Illinois Heritage Digitization Project); a paragraph on what it funds (digitization, exhibit improvements, cataloging, accessibility); the award year, the amount if it can be published, and any acknowledgment wording the grant terms require. A web search on 2026-12-09 found no public record of the award.
+- **Online donations** (`src/pages/support.astro`, Donations): a PayPal Donate link, or the same Stripe account as the shop. See [Future enhancements](#future-enhancements).
+- **Exhibit names** (`src/data/exhibits.ts`): specific exhibits to list alongside the themes. `content-reference.md` names the themes: early settlement, town development, the railroad, Chanute AFB, local businesses, schools and civic life, and family histories.
 
 ---
 

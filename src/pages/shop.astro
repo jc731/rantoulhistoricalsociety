@@ -15,7 +15,7 @@ function assetFor(fileName: string) {
 const groupImage = assetFor(SHOP_GROUP_IMAGE);
 const items = shopItems.map((item) => ({ ...item, asset: assetFor(item.image), pending: isCheckoutPending(item) }));
 const anyPending = items.some((i) => i.pending);
-const tel = `tel:${contact.phone.number.replace(/\D/g, '')}`;
+const tel = contact.phone.href;
 
 const btn =
   'inline-flex w-full items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';

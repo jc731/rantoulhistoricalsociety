@@ -4,7 +4,7 @@
 // contact.ts so they stay in sync with the rest of the site.
 import { contact } from '../data/contact';
 import { siteTitle } from '../data/site';
-const tel = `tel:${contact.phone.number.replace(/\D/g, '')}`;
+const tel = contact.phone.href;
 ---
 <!doctype html>
 <html lang="en">

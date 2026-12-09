@@ -29,6 +29,4 @@ export const exhibits: ExhibitItem[] = [
     description: 'Local businesses, schools, civic life, and family histories.',
     category: 'Community',
   },
-  // TODO: Add specific exhibit names when provided. content-reference mentions:
-  // early settlement, town development, railroad, Chanute AFB, local businesses/schools/civic, family histories
 ];

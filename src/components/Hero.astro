@@ -4,7 +4,9 @@ import RegistryImage from './RegistryImage.astro';
 interface Props {
   headline: string;
   intro?: string;
-  /** Banner image from registry (file_name). Decorative: rendered at 20% opacity behind the text. */
+  /** Banner image from registry (file_name). Decorative: 20% opacity behind the text, md+ only.
+   *  loading="lazy" is deliberate: browsers don't fetch lazy images inside a display:none
+   *  container, so phones (where the banner is hidden) don't download it. */
   bannerFileName?: string;
   /** Alt text for banner (from image-assets.json). */
   bannerAlt?: string;
@@ -28,8 +30,7 @@ const { headline, intro, bannerFileName, bannerAlt, primaryCta, secondaryCta, su
         widths={[768, 1280, 1920]}
         sizes="100vw"
         class="absolute inset-0 w-full h-full object-cover opacity-20 object-center"
-        loading="eager"
-        fetchpriority="high"
+        loading="lazy"
       />
     </div>
   )}

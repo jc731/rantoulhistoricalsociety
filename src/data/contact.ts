@@ -13,6 +13,10 @@ export const contact = {
   phone: {
     name: 'Jim Cheek',
     number: '217.714.1352',
+    /** tel: link built from number; use this instead of rebuilding it. */
+    get href() {
+      return `tel:${this.number.replace(/\D/g, '')}`;
+    },
   },
   email: 'j.cheekvet49@hotmail.com',
   facebook: 'https://www.facebook.com/rantoulhistoricalsociety/',

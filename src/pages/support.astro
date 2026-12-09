@@ -186,7 +186,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       </p>
 
       <p id="membership-error" class="hidden text-sm text-red-700" role="alert">
-        Sorry, your sign-up didn't go through. Please try again, or call <a href={`tel:${contact.phone.number.replace(/\D/g, '')}`} class="underline">{contact.phone.number}</a> and we'll get you set up.
+        Sorry, your sign-up didn't go through. Please try again, or call <a href={contact.phone.href} class="underline">{contact.phone.number}</a> and we'll get you set up.
       </p>
       <button
         id="membership-submit"
@@ -198,7 +198,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     </form>
 
     <p class="mt-6 text-sm text-[var(--color-ink-muted)] max-w-2xl">
-      Prefer to pay by check? Call <a href={`tel:${contact.phone.number.replace(/\D/g, '')}`} class="text-[var(--color-accent)] hover:underline">{contact.phone.number}</a> and we'll get you set up.
+      Prefer to pay by check? Call <a href={contact.phone.href} class="text-[var(--color-accent)] hover:underline">{contact.phone.number}</a> and we'll get you set up.
     </p>
   </Section>
 
@@ -228,12 +228,10 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       Financial contributions help preserve local history and keep the museum accessible to everyone. Free-will donations are gratefully accepted when you visit.
     </p>
     <p class="text-[var(--color-ink-muted)] mb-4">
-      {/* TODO: Add PayPal Donate button here when client provides PayPal account info. */}
       <strong class="text-[var(--color-ink)]">Online giving coming soon</strong> — we'll be adding a PayPal donate option shortly.
     </p>
     <p class="text-sm text-[var(--color-ink-muted)]">
-      The Rantoul Historical Society is a nonprofit organization. Contributions may be tax-deductible to the extent allowed by law.
-      {/* TODO: Confirm 501(c)(3) status language with client before launch. */}
+      The Rantoul Historical Society is a 501(c)(3) nonprofit organization (EIN 23-7427984). Contributions are tax-deductible to the extent allowed by law.
     </p>
   </Section>
 </BaseLayout>
