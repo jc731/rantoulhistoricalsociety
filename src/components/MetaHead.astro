@@ -11,7 +11,10 @@ interface Props {
 const { title, description, canonical } = Astro.props;
 const siteTitle = 'Rantoul Historical Society & Museum';
 const fullTitle = title === 'Home' ? siteTitle : `${title} | ${siteTitle}`;
-const canonicalUrl = canonical ?? Astro.url.href;
+// The 404 page is served at any missing URL, so it has no canonical address of its own
+// (Astro.url would say /404/, which itself 404s): omit canonical and og:url there.
+const isNotFound = Astro.url.pathname.replace(/\/$/, '').endsWith('/404') || Astro.url.pathname.endsWith('/404.html');
+const canonicalUrl = isNotFound ? undefined : (canonical ?? Astro.url.href);
 // Link previews: a 1200px JPEG (widely supported by crawlers) of the building exterior.
 const og = await getImage({ src: getImageSource(HOME_BANNER_FILE_NAME), width: 1200, format: 'jpg' });
 const ogImage = new URL(og.src, Astro.site).href;
@@ -21,7 +24,7 @@ const ogImage = new URL(og.src, Astro.site).href;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalUrl} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -32,7 +35,7 @@ const ogImage = new URL(og.src, Astro.site).href;
 <meta property="og:site_name" content={siteTitle} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalUrl} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:image" content={ogImage} />
 
 {/* Twitter / X */}
