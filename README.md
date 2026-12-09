@@ -106,12 +106,12 @@ In person only, as free-will donations. An online option is planned; see [Future
 ## Images
 
 - **Registry:** `image-assets.json` is authoritative. Its fields are `file_name`, `dimensions`, `file_size`, `category`, `alt_text` and `description`. Pages read alt text and captions from it; don't hardcode them.
-- **Files:** each image is committed in **both** `src/images/` and `public/images/`. Pages reference `/images/<file_name>`, so a missing file in `public/images/` won't fail the build, except on `/shop`, which the shop check covers.
+- **Files:** each image lives once, in `src/images/`. Render it with `<RegistryImage fileName="…" widths={[…]} sizes="…" />` (`src/components/RegistryImage.astro`), which takes alt text from the registry. A file name that isn't in `src/images/` or the registry fails the build.
+- **Processing:** Astro's default image service (sharp) resizes each image to the `widths` you list and serves WebP from `/_astro/`, so phones get a small file instead of the 2,000px original. Commit the original at full quality; don't pre-shrink. Pick `widths` and `sizes` to match the layout (the existing pages show the patterns: full column, half column, card, thumbnail).
 - **Category decides where an image appears:**
   - The Exhibits gallery shows every category except `Facilities` and `Shop`.
   - The home banner is `HOME_BANNER_FILE_NAME` in `src/data/image-assets.ts` (the building exterior).
   - Shop images use category `Shop`.
-- **Image service:** passthrough (`passthroughImageService()`), so images are served as committed. Resize and compress them before adding.
 - **Photos from phones:** strip the metadata, which can include GPS, before committing: `magick in.jpg -strip out.jpg`.
 
 ---
@@ -120,8 +120,8 @@ In person only, as free-will donations. An online option is planned; see [Future
 
 ```
 src/
-  components/   Header, Footer, Hero, Section, Card, Callout, MetaHead, NewsletterForm
-                (Button and OptimizedImage are currently unused)
+  components/   Header, Footer, Hero, Section, Card, Callout, MetaHead, NewsletterForm,
+                RegistryImage (Button is currently unused)
   data/         contact.ts      single source for address, phone, email, hours
                 exhibits.ts     exhibit themes
                 image-assets.ts registry helpers; HOME_BANNER_FILE_NAME
@@ -129,7 +129,7 @@ src/
                 shop.ts         shop items, prices, Stripe links
                 site.ts         site title, tagline
                 staff.ts        staff list
-  images/       photography (mirrored in public/images/)
+  images/       photography (the only copy; processed by astro:assets)
   layouts/      BaseLayout.astro: <head>, header, footer, Cloudflare Web Analytics
   pages/        one file per route (see Pages)
   styles/       global.css: Tailwind and design tokens

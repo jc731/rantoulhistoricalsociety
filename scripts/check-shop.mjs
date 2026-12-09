@@ -10,8 +10,10 @@
 //  3. Every item card says "plus shipping" (listed prices exclude shipping).
 //  4. Every item card has exactly one action: a Stripe Payment Link (https://buy.stripe.com/...)
 //     or the "Call to order" phone link while checkout is pending.
-//  5. Every /images/ file the page uses exists in dist, is in image-assets.json, and its alt
-//     text matches the registry.
+//  5. Every image the page uses (astro:assets output under /_astro/, named after the source
+//     file) exists in dist, maps to an image-assets.json entry, and its alt text matches the
+//     registry. Every srcset candidate exists in dist too. The page must use at least one image.
+
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -62,14 +64,20 @@ if (!existsSync(pagePath)) {
   for (const id of expected.keys()) if (!seen.has(id)) fail(`"${id}" is in content-reference.md but not on the page`);
 
   const registry = JSON.parse(readFileSync(join(root, 'image-assets.json'), 'utf8')).image_assets;
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    const src = m[0].match(/src="\/images\/([^"]+)"/)?.[1];
-    if (!src) continue;
-    const alt = decode(m[0].match(/alt="([^"]*)"/)?.[1] ?? '');
-    const entry = registry.find((a) => a.file_name === src);
-    if (!entry) fail(`image ${src} is not in image-assets.json`);
-    else if (entry.alt_text !== alt) fail(`image ${src}: alt text differs from image-assets.json`);
-    if (!existsSync(join(root, 'dist', 'images', src))) fail(`image ${src} is missing from dist/images`);
+  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+  if (!imgs.length) fail('the shop page has no images');
+  for (const tag of imgs) {
+    const src = decode(tag.match(/src="([^"]*)"/)?.[1] ?? '');
+    const alt = decode(tag.match(/alt="([^"]*)"/)?.[1] ?? '');
+    // astro:assets names output "<source name>.<hash>.<ext>"
+    const entry = registry.find((a) => src.split('/').pop().startsWith(a.file_name.replace(/\.[^.]+$/, '') + '.'));
+    if (!entry) fail(`image ${src} does not map to an image-assets.json entry`);
+    else if (entry.alt_text !== alt) fail(`image ${entry.file_name}: alt text differs from image-assets.json`);
+    const srcset = decode(tag.match(/srcset="([^"]*)"/)?.[1] ?? '').split(',').map((c) => c.trim().split(/\s+/)[0]).filter(Boolean);
+    for (const url of [src, ...srcset]) {
+      if (!url.startsWith('/')) fail(`image ${url} is not a local path`);
+      else if (!existsSync(join(root, 'dist', url))) fail(`image ${url} is missing from dist`);
+    }
   }
 }
 

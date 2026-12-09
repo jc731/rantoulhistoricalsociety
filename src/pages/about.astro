@@ -1,4 +1,5 @@
 ---
+import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 ---
@@ -24,11 +25,10 @@ import Section from '../components/Section.astro';
       The Society focuses on preserving local history that might otherwise be lost — from early settlement and railroad development to the profound influence of Chanute Air Force Base and the community's continued evolution after its closure.
     </p>
     <figure>
-      <img
-        src="/images/rantoul-historical-society-one-room-schoolhouse-exhibit.jpg"
-        alt="A museum exhibit of a 19th-century classroom featuring wooden desks, a mannequin teacher, and a chalkboard."
-        width="800"
-        height="600"
+      <RegistryImage
+        fileName="rantoul-historical-society-one-room-schoolhouse-exhibit.jpg"
+        widths={[480, 848, 1280, 1696]}
+        sizes="(min-width: 896px) 848px, calc(100vw - 32px)"
         class="rounded-lg w-full h-auto"
         loading="lazy"
         decoding="async"
@@ -51,11 +51,10 @@ import Section from '../components/Section.astro';
         </p>
       </div>
       <figure>
-        <img
-          src="/images/rantoul-historical-society-museum-building-exterior.jpg"
-          alt="Exterior view of the Rantoul Historical Society & Museum building."
-          width="800"
-          height="400"
+        <RegistryImage
+          fileName="rantoul-historical-society-museum-building-exterior.jpg"
+          widths={[400, 824]}
+          sizes="(min-width: 768px) 412px, calc(100vw - 32px)"
           class="rounded-lg w-full h-auto"
           loading="lazy"
           decoding="async"
@@ -102,11 +101,10 @@ import Section from '../components/Section.astro';
       Exhibits evolve over time as new materials are collected and stories are shared.
     </p>
     <figure>
-      <img
-        src="/images/rantoul-agricultural-history-plows-exhibit.jpg"
-        alt="A museum wall of historical photos with vintage horse-drawn plows in the foreground."
-        width="800"
-        height="600"
+      <RegistryImage
+        fileName="rantoul-agricultural-history-plows-exhibit.jpg"
+        widths={[480, 848, 1280, 1696]}
+        sizes="(min-width: 896px) 848px, calc(100vw - 32px)"
         class="rounded-lg w-full h-auto"
         loading="lazy"
         decoding="async"

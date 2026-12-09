@@ -3,7 +3,7 @@ export interface StaffMember {
   name: string;
   role: string;
   bio: string;
-  /** file_name from image-assets.json — optional */
+  /** file_name of a photo in src/images (add it to image-assets.json) — optional */
   photo?: string;
 }
 

@@ -1,9 +1,10 @@
 ---
+import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import Callout from '../components/Callout.astro';
-import { getHomeBannerAsset, getPublicImageUrl, HOME_BANNER_FILE_NAME } from '../data/image-assets';
+import { getHomeBannerAsset, HOME_BANNER_FILE_NAME } from '../data/image-assets';
 import { tagline } from '../data/site';
 
 const buildingAsset = getHomeBannerAsset();
@@ -32,11 +33,10 @@ const buildingAsset = getHomeBannerAsset();
   <Section title="What You'll See" id="what">
     {buildingAsset && (
       <figure class="mb-6 max-w-2xl">
-        <img
-          src={getPublicImageUrl(HOME_BANNER_FILE_NAME)}
-          alt={buildingAsset.alt_text}
-          width="800"
-          height="400"
+        <RegistryImage
+          fileName={HOME_BANNER_FILE_NAME}
+          widths={[400, 672, 1344]}
+          sizes="(min-width: 704px) 672px, calc(100vw - 32px)"
           class="rounded-lg w-full h-auto"
           loading="lazy"
           decoding="async"
@@ -48,29 +48,26 @@ const buildingAsset = getHomeBannerAsset();
       Our exhibits highlight themes such as early settlement and town development, the railroad and its role in shaping Rantoul, Chanute Air Force Base and its impact on the community, and local businesses, schools, and civic life. Family histories and personal artifacts donated by residents bring these stories to life.
     </p>
     <div class="grid grid-cols-3 gap-3 max-w-2xl mb-6" aria-hidden="true">
-      <img
-        src="/images/illinois-central-railroad-museum-display-rantoul.jpg"
-        alt=""
-        width="300"
-        height="225"
+      <RegistryImage
+        fileName="illinois-central-railroad-museum-display-rantoul.jpg" alt=""
+        widths={[216, 432]}
+        sizes="(min-width: 704px) 216px, 30vw"
         class="rounded w-full h-24 object-cover"
         loading="lazy"
         decoding="async"
       />
-      <img
-        src="/images/rantoul-historical-society-one-room-schoolhouse-exhibit.jpg"
-        alt=""
-        width="300"
-        height="225"
+      <RegistryImage
+        fileName="rantoul-historical-society-one-room-schoolhouse-exhibit.jpg" alt=""
+        widths={[216, 432]}
+        sizes="(min-width: 704px) 216px, 30vw"
         class="rounded w-full h-24 object-cover"
         loading="lazy"
         decoding="async"
       />
-      <img
-        src="/images/rantoul-agricultural-history-plows-exhibit.jpg"
-        alt=""
-        width="300"
-        height="225"
+      <RegistryImage
+        fileName="rantoul-agricultural-history-plows-exhibit.jpg" alt=""
+        widths={[216, 432]}
+        sizes="(min-width: 704px) 216px, 30vw"
         class="rounded w-full h-24 object-cover"
         loading="lazy"
         decoding="async"

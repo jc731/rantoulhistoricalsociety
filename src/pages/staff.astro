@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
+import { Image } from 'astro:assets';
 import { staff } from '../data/staff';
+import { getImageSource } from '../data/image-assets';
 ---
 
 <BaseLayout
@@ -24,11 +26,12 @@ import { staff } from '../data/staff';
           <div class="flex flex-col sm:flex-row gap-5 rounded-lg border border-[var(--color-paper-dark)] bg-white p-5">
             {member.photo ? (
               <div class="shrink-0">
-                <img
-                  src={`/images/${member.photo}`}
+                <Image
+                  src={getImageSource(member.photo)}
                   alt={`Photo of ${member.name}`}
-                  width="96"
-                  height="96"
+                  width={96}
+                  height={96}
+                  densities={[1, 2]}
                   class="rounded-full w-24 h-24 object-cover"
                   loading="lazy"
                   decoding="async"

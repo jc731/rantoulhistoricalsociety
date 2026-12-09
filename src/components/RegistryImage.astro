@@ -1,0 +1,26 @@
+---
+/**
+ * An image from image-assets.json, rendered through astro:assets: resized to `widths`,
+ * served as WebP from /_astro/, with alt text from the registry (never hardcoded).
+ * Pass alt="" only for decorative images.
+ */
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { getImageAssetByFileName, getImageSource } from '../data/image-assets';
+
+type Props = Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> & {
+  fileName: string;
+  /** Rendered widths in CSS px the browser picks from (srcset). */
+  widths: number[];
+  /** CSS sizes attribute matching the layout, e.g. "(min-width: 768px) 33vw, 100vw". */
+  sizes: string;
+  /** Override registry alt text; use "" for decorative images. */
+  alt?: string;
+};
+
+const { fileName, widths, sizes, alt, ...attrs } = Astro.props;
+const asset = getImageAssetByFileName(fileName);
+if (!asset) throw new Error(`Image "${fileName}" is not in image-assets.json`);
+---
+
+<Image src={getImageSource(fileName)} alt={alt ?? asset.alt_text} widths={widths} sizes={sizes} {...attrs} />

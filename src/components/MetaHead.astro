@@ -1,4 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
+import { getImageSource, HOME_BANNER_FILE_NAME } from '../data/image-assets';
+
 interface Props {
   title: string;
   description: string;
@@ -9,7 +12,9 @@ const { title, description, canonical } = Astro.props;
 const siteTitle = 'Rantoul Historical Society & Museum';
 const fullTitle = title === 'Home' ? siteTitle : `${title} | ${siteTitle}`;
 const canonicalUrl = canonical ?? Astro.url.href;
-const ogImage = new URL('/images/rantoul-historical-society-museum-building-exterior.jpg', Astro.site).href;
+// Link previews: a 1200px JPEG (widely supported by crawlers) of the building exterior.
+const og = await getImage({ src: getImageSource(HOME_BANNER_FILE_NAME), width: 1200, format: 'jpg' });
+const ogImage = new URL(og.src, Astro.site).href;
 ---
 
 <meta charset="utf-8" />

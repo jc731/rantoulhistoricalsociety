@@ -1,8 +1,10 @@
 ---
+import RegistryImage from './RegistryImage.astro';
+
 interface Props {
   headline: string;
   intro?: string;
-  /** Banner image from registry (file_name). Rendered from /images/{file_name}. */
+  /** Banner image from registry (file_name). Decorative: rendered at 20% opacity behind the text. */
   bannerFileName?: string;
   /** Alt text for banner (from image-assets.json). */
   bannerAlt?: string;
@@ -20,12 +22,13 @@ const { headline, intro, bannerFileName, bannerAlt, primaryCta, secondaryCta, su
 <header class="relative bg-[var(--color-paper-dark)] py-16 md:py-24 px-4 text-center overflow-hidden">
   {bannerFileName && bannerAlt && (
     <div class="hidden md:flex absolute inset-0 items-center justify-center" aria-hidden="true">
-      <img
-        src={`/images/${bannerFileName}`}
+      <RegistryImage
+        fileName={bannerFileName}
         alt=""
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
         class="absolute inset-0 w-full h-full object-cover opacity-20 object-center"
-        width="1600"
-        height="800"
+        loading="eager"
         fetchpriority="high"
       />
     </div>

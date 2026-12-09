@@ -1,9 +1,10 @@
 ---
+import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { contact } from '../data/contact';
 import { shopItems, SHOP_GROUP_IMAGE, isCheckoutPending } from '../data/shop';
-import { getImageAssetByFileName, getPublicImageUrl } from '../data/image-assets';
+import { getImageAssetByFileName } from '../data/image-assets';
 
 function assetFor(fileName: string) {
   const asset = getImageAssetByFileName(fileName);
@@ -35,11 +36,10 @@ const btn =
 
   <Section id="items" title="Chanute Memorabilia">
     <figure class="mb-8">
-      <img
-        src={getPublicImageUrl(groupImage.file_name)}
-        alt={groupImage.alt_text}
-        width="1600"
-        height="1200"
+      <RegistryImage
+        fileName={groupImage.file_name}
+        widths={[480, 848, 1280, 1696]}
+        sizes="(min-width: 896px) 848px, calc(100vw - 32px)"
         class="rounded-lg w-full h-56 md:h-96 object-cover object-[center_35%]"
         decoding="async"
       />
@@ -52,11 +52,10 @@ const btn =
     <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3" role="list">
       {items.map((item) => (
         <li data-shop-item={item.id} class="card-accent flex flex-col rounded-lg border border-[var(--color-paper-dark)] bg-white shadow-sm overflow-hidden">
-          <img
-            src={getPublicImageUrl(item.asset.file_name)}
-            alt={item.asset.alt_text}
-            width="800"
-            height="800"
+          <RegistryImage
+            fileName={item.asset.file_name}
+            widths={[300, 600]}
+            sizes="(min-width: 768px) 266px, (min-width: 640px) 50vw, 100vw"
             class="aspect-square w-full object-cover"
             loading="lazy"
             decoding="async"

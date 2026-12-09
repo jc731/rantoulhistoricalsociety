@@ -1,4 +1,5 @@
 ---
+import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
@@ -43,11 +44,10 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       Membership directly supports the museum's day-to-day work: caring for artifacts, sharing stories with visitors, and keeping local history accessible. When you join, you're helping ensure that the people, places, and moments that shaped Rantoul stay part of the community's story.
     </p>
     <figure class="mb-8 max-w-2xl">
-      <img
-        src="/images/rantoul-historical-society-museum-building-exterior.jpg"
-        alt="Exterior view of the Rantoul Historical Society & Museum building."
-        width="800"
-        height="400"
+      <RegistryImage
+        fileName="rantoul-historical-society-museum-building-exterior.jpg"
+        widths={[400, 672, 1344]}
+        sizes="(min-width: 704px) 672px, calc(100vw - 32px)"
         class="rounded-lg w-full h-56 object-cover"
         loading="lazy"
         decoding="async"

@@ -3,17 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import { exhibits } from '../data/exhibits';
-import { getImageAssets, getPublicImageUrl } from '../data/image-assets';
+import { getImage } from 'astro:assets';
+import RegistryImage from '../components/RegistryImage.astro';
+import { getImageAssets, getImageSource } from '../data/image-assets';
 
-const galleryImages = getImageAssets().filter(
-  (img) => img.category !== 'Facilities' && img.category !== 'Shop'
+const galleryImages = await Promise.all(
+  getImageAssets()
+    .filter((img) => img.category !== 'Facilities' && img.category !== 'Shop')
+    // Lightbox (PhotoSwipe) opens a version at most 1600px wide, not the 2000px+ original.
+    // Capped at the original's width: sharp won't enlarge, but the reported size would claim
+    // 1600px and PhotoSwipe would stretch the image to match.
+    .map(async (img) => {
+      const src = getImageSource(img.file_name);
+      return { ...img, full: await getImage({ src, width: Math.min(1600, src.width) }) };
+    })
 );
 
-function parseDims(dimensions: string): { w: number; h: number } {
-  const match = dimensions.match(/^(\d+)x(\d+)$/);
-  if (match) return { w: parseInt(match[1]), h: parseInt(match[2]) };
-  return { w: 1200, h: 900 };
-}
 ---
 
 <BaseLayout
@@ -47,34 +52,30 @@ function parseDims(dimensions: string): { w: number; h: number } {
       A selection of photographs from our museum collection. Click any image to view full size.
     </p>
     <div id="pswp-gallery" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-      {galleryImages.map((img) => {
-        const dims = parseDims(img.dimensions);
-        return (
-          <figure>
-            <a
-              href={getPublicImageUrl(img.file_name)}
-              data-pswp-width={dims.w}
-              data-pswp-height={dims.h}
-              data-caption={img.description}
-              class="block cursor-zoom-in rounded-lg overflow-hidden"
-            >
-              <img
-                src={getPublicImageUrl(img.file_name)}
-                alt={img.alt_text}
-                width="600"
-                height="450"
-                class="w-full h-48 object-cover transition-transform duration-200 hover:scale-105"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <figcaption class="mt-2">
-              <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-accent-2)]">{img.category}</span>
-              <p class="text-xs text-[var(--color-ink-muted)] mt-0.5">{img.description}</p>
-            </figcaption>
-          </figure>
-        );
-      })}
+      {galleryImages.map((img) => (
+        <figure>
+          <a
+            href={img.full.src}
+            data-pswp-width={img.full.attributes.width}
+            data-pswp-height={img.full.attributes.height}
+            data-caption={img.description}
+            class="block cursor-zoom-in rounded-lg overflow-hidden"
+          >
+            <RegistryImage
+              fileName={img.file_name}
+              widths={[300, 600]}
+              sizes="(min-width: 768px) 266px, (min-width: 640px) 50vw, 100vw"
+              class="w-full h-48 object-cover transition-transform duration-200 hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption class="mt-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-accent-2)]">{img.category}</span>
+            <p class="text-xs text-[var(--color-ink-muted)] mt-0.5">{img.description}</p>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   </Section>
 </BaseLayout>

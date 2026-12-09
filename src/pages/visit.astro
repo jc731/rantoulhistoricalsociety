@@ -1,4 +1,5 @@
 ---
+import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { contact } from '../data/contact';
@@ -21,11 +22,10 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
 
   {/* Building exterior so visitors can recognize the place */}
   <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-8">
-    <img
-      src="/images/rantoul-historical-society-museum-building-exterior.jpg"
-      alt="Exterior view of the Rantoul Historical Society & Museum building."
-      width="1200"
-      height="600"
+    <RegistryImage
+      fileName="rantoul-historical-society-museum-building-exterior.jpg"
+      widths={[480, 848, 1280, 1696]}
+      sizes="(min-width: 896px) 848px, calc(100vw - 32px)"
       class="rounded-lg w-full h-auto"
       loading="eager"
       decoding="async"
@@ -103,11 +103,10 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
         </p>
       </div>
       <figure>
-        <img
-          src="/images/cyclone-mechanical-horse-ride-rantoul-museum.jpg"
-          alt="Cyclone, a vintage mechanical horse ride, in front of a museum counter."
-          width="600"
-          height="400"
+        <RegistryImage
+          fileName="cyclone-mechanical-horse-ride-rantoul-museum.jpg"
+          widths={[400, 824]}
+          sizes="(min-width: 640px) 412px, calc(100vw - 32px)"
           class="rounded-lg w-full h-auto"
           loading="lazy"
           decoding="async"

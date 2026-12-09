@@ -19,7 +19,7 @@ export interface ShopItem {
   /** Whole US dollars, shipping not included. */
   price: number;
   description: string;
-  /** file_name in image-assets.json; the file must exist in src/images and public/images. */
+  /** file_name in image-assets.json; the file must exist in src/images. */
   image: string;
   checkout_url: string;
 }
