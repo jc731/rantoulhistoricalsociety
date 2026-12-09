@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 
-const input = 'w-full rounded border border-[var(--color-paper-dark)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
-const label = 'block text-sm font-medium text-[var(--color-ink)] mb-1';
-const checkLabel = 'flex items-start gap-2.5 text-sm text-[var(--color-ink-muted)] cursor-pointer';
-const checkInput = 'mt-0.5 h-4 w-4 rounded border-[var(--color-paper-dark)] accent-[var(--color-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 shrink-0';
+const input = 'w-full rounded border border-paper-dark bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
+const label = 'block text-sm font-medium text-ink mb-1';
+const checkLabel = 'flex items-start gap-2.5 text-sm text-ink-muted cursor-pointer';
+const checkInput = 'mt-0.5 h-4 w-4 rounded border-paper-dark accent-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 shrink-0';
 
 const availabilityOptions = [
   { value: 'weekday-mornings', label: 'Weekday mornings' },
@@ -36,20 +36,20 @@ const ageOptions = [
   title="Volunteer"
   description="Volunteer with the Rantoul Historical Society. Help preserve and share the history of Rantoul, Illinois."
 >
-  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Volunteer with Us</h1>
-      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Volunteer with Us</h1>
+      <p class="mt-4 text-lg text-ink-muted">
         The Rantoul Historical Society is a volunteer-driven organization. We'd love your help.
       </p>
     </div>
   </header>
 
   <Section id="volunteer-intro" narrow>
-    <p class="text-[var(--color-ink-muted)] mb-4">
+    <p class="text-ink-muted mb-4">
       Volunteers are the heart of the Society. Whether you can give a few hours a month or more, there's a meaningful way to contribute — welcoming visitors, assisting with exhibits, researching local history, or helping with events.
     </p>
-    <p class="text-[var(--color-ink-muted)]">
+    <p class="text-ink-muted">
       Fill out the form below and we'll be in touch to find a good fit.
     </p>
   </Section>
@@ -73,13 +73,13 @@ const ageOptions = [
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="vol-first-name" class={label}>
-            First name <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            First name <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="vol-first-name" name="first-name" required autocomplete="given-name" class={input} />
         </div>
         <div>
           <label for="vol-last-name" class={label}>
-            Last name <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            Last name <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="vol-last-name" name="last-name" required autocomplete="family-name" class={input} />
         </div>
@@ -89,13 +89,13 @@ const ageOptions = [
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="vol-email" class={label}>
-            Email <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            Email <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="email" id="vol-email" name="email" required autocomplete="email" class={input} />
         </div>
         <div>
           <label for="vol-phone" class={label}>
-            Phone <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            Phone <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="tel" id="vol-phone" name="phone" required autocomplete="tel" class={input} />
         </div>
@@ -103,18 +103,18 @@ const ageOptions = [
 
       {/* Age range */}
       <fieldset>
-        <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
-          Age range <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+        <legend class="text-sm font-medium text-ink mb-2">
+          Age range <span class="text-accent" aria-hidden="true">*</span>
         </legend>
         <div class="flex flex-wrap gap-4">
           {ageOptions.map((opt) => (
-            <label class="flex items-center gap-2 text-sm text-[var(--color-ink-muted)] cursor-pointer">
+            <label class="flex items-center gap-2 text-sm text-ink-muted cursor-pointer">
               <input
                 type="radio"
                 name="age-range"
                 value={opt.value}
                 required
-                class="h-4 w-4 accent-[var(--color-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+                class="h-4 w-4 accent-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               />
               {opt.label}
             </label>
@@ -124,9 +124,9 @@ const ageOptions = [
 
       {/* Availability */}
       <fieldset>
-        <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
-          Availability <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
-          <span class="font-normal text-[var(--color-ink-muted)]">(select all that apply)</span>
+        <legend class="text-sm font-medium text-ink mb-2">
+          Availability <span class="text-accent" aria-hidden="true">*</span>
+          <span class="font-normal text-ink-muted">(select all that apply)</span>
         </legend>
         <div class="grid gap-2 sm:grid-cols-2">
           {availabilityOptions.map((opt) => (
@@ -143,9 +143,9 @@ const ageOptions = [
 
       {/* Areas of interest */}
       <fieldset>
-        <legend class="text-sm font-medium text-[var(--color-ink)] mb-2">
-          Areas of interest <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
-          <span class="font-normal text-[var(--color-ink-muted)]">(select all that apply)</span>
+        <legend class="text-sm font-medium text-ink mb-2">
+          Areas of interest <span class="text-accent" aria-hidden="true">*</span>
+          <span class="font-normal text-ink-muted">(select all that apply)</span>
         </legend>
         <div class="grid gap-2 sm:grid-cols-2">
           {interestOptions.map((opt) => (
@@ -163,7 +163,7 @@ const ageOptions = [
       {/* Experience */}
       <div>
         <label for="vol-experience" class={label}>
-          Relevant experience or skills <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
+          Relevant experience or skills <span class="text-ink-muted font-normal">(optional)</span>
         </label>
         <textarea
           id="vol-experience"
@@ -177,19 +177,19 @@ const ageOptions = [
       {/* Referral */}
       <div>
         <label for="vol-referral" class={label}>
-          How did you hear about us? <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
+          How did you hear about us? <span class="text-ink-muted font-normal">(optional)</span>
         </label>
         <input type="text" id="vol-referral" name="how-did-you-hear" class={input} />
       </div>
 
-      <p class="text-xs text-[var(--color-ink-muted)]">
-        Required fields marked <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+      <p class="text-xs text-ink-muted">
+        Required fields marked <span class="text-accent" aria-hidden="true">*</span>
       </p>
 
       <button
         id="vol-submit"
         type="submit"
-        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         Submit application
       </button>

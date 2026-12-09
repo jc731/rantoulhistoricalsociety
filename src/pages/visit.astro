@@ -11,10 +11,10 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
   title="Visit"
   description="Visit the Rantoul Historical Society Museum at 1040 Klein Ave., Rantoul, IL. Free admission. Open Tue, Fri, Sat & Sun 10 AM–3 PM."
 >
-  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Visiting the Museum</h1>
-      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Visiting the Museum</h1>
+      <p class="mt-4 text-lg text-ink-muted">
         The Rantoul Historical Society Museum welcomes visitors interested in learning more about the community's history.
       </p>
     </div>
@@ -35,8 +35,8 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
   <Section id="location-admission">
     <div class="grid gap-8 sm:grid-cols-2">
       <div>
-        <h2 class="font-heading text-xl font-semibold text-[var(--color-ink)] mb-3">Location</h2>
-        <address class="not-italic text-[var(--color-ink)] font-medium mb-3">
+        <h2 class="font-heading text-xl font-semibold text-ink mb-3 leading-tight">Location</h2>
+        <address class="not-italic text-ink font-medium mb-3">
           {contact.address.street}<br />
           {contact.address.city}, {contact.address.state} {contact.address.zip}
         </address>
@@ -44,14 +44,14 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-sm text-[var(--color-accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+          class="text-sm text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
         >
           Get directions →
         </a>
       </div>
       <div>
-        <h2 class="font-heading text-xl font-semibold text-[var(--color-ink)] mb-3">Admission</h2>
-        <p class="text-[var(--color-ink-muted)]">
+        <h2 class="font-heading text-xl font-semibold text-ink mb-3 leading-tight">Admission</h2>
+        <p class="text-ink-muted">
           Admission is free. Free-will donations are appreciated and help support preservation efforts.
         </p>
       </div>
@@ -59,16 +59,16 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
   </Section>
 
   <Section title="Hours" id="hours">
-    <table class="w-full max-w-sm border border-[var(--color-paper-dark)] text-[var(--color-ink)]" aria-label="Museum hours by day">
+    <table class="w-full max-w-sm border border-paper-dark text-ink" aria-label="Museum hours by day">
       <thead>
-        <tr class="bg-[var(--color-paper-dark)]">
+        <tr class="bg-paper-dark">
           <th scope="col" class="text-left py-2 px-3 font-semibold">Day</th>
           <th scope="col" class="text-left py-2 px-3 font-semibold">Hours</th>
         </tr>
       </thead>
       <tbody>
         {contact.hoursSchedule.map((row) => (
-          <tr class="border-t border-[var(--color-paper-dark)]">
+          <tr class="border-t border-paper-dark">
             <td class="py-2 px-3">{row.day}</td>
             <td class="py-2 px-3">{row.closed ? 'Closed' : `${row.open} – ${row.close}`}</td>
           </tr>
@@ -79,15 +79,15 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
       href={contact.facebook}
       target="_blank"
       rel="noopener noreferrer"
-      class="mt-4 inline-block text-sm text-[var(--color-accent)] font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+      class="mt-4 inline-block text-sm text-accent font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
     >
       Check our Facebook page for schedule updates →
     </a>
-    <p class="mt-4 text-sm text-[var(--color-ink-muted)]">
+    <p class="mt-4 text-sm text-ink-muted">
       Hoping to visit outside these hours? We'd love to have you —
       <a
         href={contact.phone.href}
-        class="text-[var(--color-accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+        class="text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
       >give us a call</a> and we'll arrange a time.
     </p>
   </Section>
@@ -95,10 +95,10 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
   <Section title="What to Expect" id="expect">
     <div class="grid gap-8 sm:grid-cols-2 items-start">
       <div>
-        <p class="text-[var(--color-ink-muted)] mb-4">
+        <p class="text-ink-muted mb-4">
           The museum houses artifacts, photographs, documents, and memorabilia that tell the story of Rantoul and the surrounding area. Exhibits cover themes including early settlement, the railroad, Chanute Air Force Base, local businesses and civic life, and family histories.
         </p>
-        <p class="text-[var(--color-ink-muted)]">
+        <p class="text-ink-muted">
           We recommend allowing at least an hour for your visit.
         </p>
       </div>
@@ -111,43 +111,43 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
           loading="lazy"
           decoding="async"
         />
-        <figcaption class="mt-2 text-xs text-[var(--color-ink-muted)]">Cyclone, the vintage mechanical horse — a favorite for young visitors.</figcaption>
+        <figcaption class="mt-2 text-xs text-ink-muted">Cyclone, the vintage mechanical horse — a favorite for young visitors.</figcaption>
       </figure>
     </div>
   </Section>
 
   <Section title="Get in Touch" id="contact">
-    <p class="mb-4 text-[var(--color-ink-muted)] max-w-lg">
-      <strong class="text-[var(--color-ink)]">Groups, reunions, and field trips</strong> can be booked by contacting us at the phone number or email below.
+    <p class="mb-4 text-ink-muted max-w-lg">
+      <strong class="text-ink">Groups, reunions, and field trips</strong> can be booked by contacting us at the phone number or email below.
     </p>
-    <div class="rounded-lg border border-[var(--color-paper-dark)] bg-[var(--color-paper-dark)] p-6 max-w-lg">
+    <div class="rounded-lg border border-paper-dark bg-paper-dark p-6 max-w-lg">
       <dl class="space-y-4">
         <div>
-          <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--color-accent-2)] mb-0.5">Phone</dt>
-          <dd class="text-[var(--color-ink)]">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-accent-2 mb-0.5">Phone</dt>
+          <dd class="text-ink">
             {contact.phone.name}: <a
               href={contact.phone.href}
-              class="text-[var(--color-accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+              class="text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
             >{contact.phone.number}</a>
           </dd>
         </div>
         <div>
-          <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--color-accent-2)] mb-0.5">Email</dt>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-accent-2 mb-0.5">Email</dt>
           <dd>
             <a
               href={`mailto:${contact.email}`}
-              class="text-[var(--color-accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+              class="text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
             >{contact.email}</a>
           </dd>
         </div>
         <div>
-          <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--color-accent-2)] mb-0.5">Social</dt>
+          <dt class="text-xs font-semibold uppercase tracking-wide text-accent-2 mb-0.5">Social</dt>
           <dd>
             <a
               href={contact.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[var(--color-accent)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded"
+              class="text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
             >Rantoul Historical Society on Facebook</a>
           </dd>
         </div>

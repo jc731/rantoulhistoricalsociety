@@ -12,9 +12,9 @@ const navItems = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-[var(--color-paper-dark)] bg-[var(--color-paper)]/95 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-paper-dark bg-paper/95 backdrop-blur">
   <div class="mx-auto max-w-5xl px-4 sm:px-6 flex items-center justify-between gap-4 py-4">
-    <a href="/" class="font-heading text-xl font-semibold text-[var(--color-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 rounded">
+    <a href="/" class="font-heading text-xl font-semibold text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded">
       {contact.name}
     </a>
 
@@ -23,7 +23,7 @@ const navItems = [
       {navItems.map((item) => (
         <a
           href={item.href}
-          class="px-3 py-2 rounded text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-light)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+          class="px-3 py-2 rounded text-ink-muted hover:text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {item.label}
         </a>
@@ -34,7 +34,7 @@ const navItems = [
     <button
       type="button"
       id="nav-toggle"
-      class="lg:hidden inline-flex items-center justify-center p-2 -mr-2 rounded text-[var(--color-ink)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-light)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+      class="lg:hidden inline-flex items-center justify-center p-2 -mr-2 rounded text-ink hover:text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       aria-label="Open menu"
       aria-expanded="false"
       aria-controls="mobile-nav"
@@ -49,13 +49,13 @@ const navItems = [
   </div>
 
   {/* Mobile nav panel */}
-  <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-[var(--color-paper-dark)] px-4 sm:px-6 pb-4">
+  <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-paper-dark px-4 sm:px-6 pb-4">
     <ul class="flex flex-col gap-1 pt-2">
       {navItems.map((item) => (
         <li>
           <a
             href={item.href}
-            class="block px-3 py-2 rounded text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-light)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+            class="block px-3 py-2 rounded text-ink-muted hover:text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             {item.label}
           </a>

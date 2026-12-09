@@ -7,8 +7,8 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import { contact } from '../data/contact';
 import { membershipLevels } from '../data/membership';
 
-const inp = 'w-full rounded border border-[var(--color-paper-dark)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
-const lbl = 'block text-sm font-medium text-[var(--color-ink)] mb-1';
+const inp = 'w-full rounded border border-paper-dark bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
+const lbl = 'block text-sm font-medium text-ink mb-1';
 
 const paypalUrlMap = Object.fromEntries(
   membershipLevels.map((lvl) => [lvl.id, lvl.paypal_url])
@@ -20,17 +20,17 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
   title="Support"
   description="Support the Rantoul Historical Society through membership, volunteering, or donations. Join today and help preserve Rantoul's history."
 >
-  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Supporting the Rantoul Historical Society</h1>
-      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Supporting the Rantoul Historical Society</h1>
+      <p class="mt-4 text-lg text-ink-muted">
         The Society relies on the support of members, volunteers, and the community to continue preserving Rantoul's history.
       </p>
     </div>
   </header>
 
   <Section title="Ways to Support" id="ways">
-    <ul class="list-disc pl-6 space-y-2 text-[var(--color-ink-muted)]">
+    <ul class="list-disc pl-6 space-y-2 text-ink-muted">
       <li>Becoming a member</li>
       <li>Volunteering your time</li>
       <li>Donating artifacts or historical materials</li>
@@ -40,7 +40,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
 
   {/* Tier info cards */}
   <Section title="Be a part of preserving Rantoul's history!" id="membership">
-    <p class="text-[var(--color-ink-muted)] mb-6 max-w-2xl">
+    <p class="text-ink-muted mb-6 max-w-2xl">
       Membership directly supports the museum's day-to-day work: caring for artifacts, sharing stories with visitors, and keeping local history accessible. When you join, you're helping ensure that the people, places, and moments that shaped Rantoul stay part of the community's story.
     </p>
     <figure class="mb-8 max-w-2xl">
@@ -56,10 +56,10 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     <div class="grid gap-6 sm:grid-cols-2">
       {membershipLevels.map((level) => (
         <Card title={level.name}>
-          <p class="text-[var(--color-ink)] font-semibold mb-2">
+          <p class="text-ink font-semibold mb-2">
             ${level.price}/{level.period === 'year' ? 'year' : 'one-time'}
           </p>
-          <p class="text-[var(--color-ink-muted)]">{level.blurb}</p>
+          <p class="text-ink-muted">{level.blurb}</p>
         </Card>
       ))}
     </div>
@@ -67,7 +67,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
 
   {/* Membership sign-up form */}
   <Section title="Join the Society" id="join">
-    <p class="text-[var(--color-ink-muted)] mb-8 max-w-2xl">
+    <p class="text-ink-muted mb-8 max-w-2xl">
       {paypalPending
         ? "Fill out the form below and we'll be in touch to finalize your membership."
         : "Fill out the form below and you'll be taken to PayPal to complete payment for your selected tier."}
@@ -91,13 +91,13 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="mem-first-name" class={lbl}>
-            First name <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            First name <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="mem-first-name" name="first-name" required autocomplete="given-name" class={inp} />
         </div>
         <div>
           <label for="mem-last-name" class={lbl}>
-            Last name <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            Last name <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="mem-last-name" name="last-name" required autocomplete="family-name" class={inp} />
         </div>
@@ -107,13 +107,13 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label for="mem-email" class={lbl}>
-            Email <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            Email <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="email" id="mem-email" name="email" required autocomplete="email" class={inp} />
         </div>
         <div>
           <label for="mem-phone" class={lbl}>
-            Phone <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
+            Phone <span class="text-ink-muted font-normal">(optional)</span>
           </label>
           <input type="tel" id="mem-phone" name="phone" autocomplete="tel" class={inp} />
         </div>
@@ -122,26 +122,26 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       {/* Address */}
       <div>
         <label for="mem-street" class={lbl}>
-          Street address <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+          Street address <span class="text-accent" aria-hidden="true">*</span>
         </label>
         <input type="text" id="mem-street" name="street-address" required autocomplete="street-address" class={inp} />
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
         <div>
           <label for="mem-city" class={lbl}>
-            City <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            City <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="mem-city" name="city" required autocomplete="address-level2" class={inp} />
         </div>
         <div>
           <label for="mem-state" class={lbl}>
-            State <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            State <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="mem-state" name="state" required value="IL" maxlength="2" autocomplete="address-level1" class={inp} />
         </div>
         <div>
           <label for="mem-zip" class={lbl}>
-            ZIP <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+            ZIP <span class="text-accent" aria-hidden="true">*</span>
           </label>
           <input type="text" id="mem-zip" name="zip" required inputmode="numeric" maxlength="10" autocomplete="postal-code" class={inp} />
         </div>
@@ -149,22 +149,22 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
 
       {/* Tier radio cards */}
       <fieldset>
-        <legend class="text-sm font-medium text-[var(--color-ink)] mb-3">
-          Membership tier <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>
+        <legend class="text-sm font-medium text-ink mb-3">
+          Membership tier <span class="text-accent" aria-hidden="true">*</span>
         </legend>
         <div class="grid gap-3 sm:grid-cols-2">
           {membershipLevels.map((level) => (
-            <label class="flex items-start gap-3 rounded-lg border-2 border-[var(--color-paper-dark)] bg-white p-4 cursor-pointer hover:border-[var(--color-accent)] transition has-[:checked]:border-[var(--color-accent)] has-[:checked]:bg-[var(--color-accent-light)]">
+            <label class="flex items-start gap-3 rounded-lg border-2 border-paper-dark bg-white p-4 cursor-pointer hover:border-accent transition has-[:checked]:border-accent has-[:checked]:bg-accent-light">
               <input
                 type="radio"
                 name="membership-tier"
                 value={level.id}
                 required
-                class="mt-0.5 h-4 w-4 accent-[var(--color-accent)] shrink-0"
+                class="mt-0.5 h-4 w-4 accent-accent shrink-0"
               />
               <span>
-                <span class="font-semibold text-[var(--color-ink)] block">{level.name}</span>
-                <span class="text-[var(--color-accent)] font-medium text-sm">
+                <span class="font-semibold text-ink block">{level.name}</span>
+                <span class="text-accent font-medium text-sm">
                   ${level.price} / {level.period === 'year' ? 'year' : 'one-time'}
                 </span>
               </span>
@@ -176,13 +176,13 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       {/* Referral */}
       <div>
         <label for="mem-referral" class={lbl}>
-          How did you hear about us? <span class="text-[var(--color-ink-muted)] font-normal">(optional)</span>
+          How did you hear about us? <span class="text-ink-muted font-normal">(optional)</span>
         </label>
         <input type="text" id="mem-referral" name="how-did-you-hear" class={inp} />
       </div>
 
-      <p class="text-xs text-[var(--color-ink-muted)]">
-        Required fields marked <span class="text-[var(--color-accent)]" aria-hidden="true">*</span>.{paypalPending ? "" : " After submitting, you'll be taken to PayPal to complete payment for your selected tier."}
+      <p class="text-xs text-ink-muted">
+        Required fields marked <span class="text-accent" aria-hidden="true">*</span>.{paypalPending ? "" : " After submitting, you'll be taken to PayPal to complete payment for your selected tier."}
       </p>
 
       <p id="membership-error" class="hidden text-sm text-red-700" role="alert">
@@ -191,31 +191,31 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       <button
         id="membership-submit"
         type="submit"
-        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 disabled:opacity-60"
+        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {paypalPending ? <>Sign up &rarr;</> : <>Join and proceed to payment &rarr;</>}
       </button>
     </form>
 
-    <p class="mt-6 text-sm text-[var(--color-ink-muted)] max-w-2xl">
-      Prefer to pay by check? Call <a href={contact.phone.href} class="text-[var(--color-accent)] hover:underline">{contact.phone.number}</a> and we'll get you set up.
+    <p class="mt-6 text-sm text-ink-muted max-w-2xl">
+      Prefer to pay by check? Call <a href={contact.phone.href} class="text-accent hover:underline">{contact.phone.number}</a> and we'll get you set up.
     </p>
   </Section>
 
   <Section title="Volunteering" id="volunteering">
-    <p class="text-[var(--color-ink-muted)] mb-4">
+    <p class="text-ink-muted mb-4">
       Volunteers are the heart of the Society. Whether you can spare a few hours a month or more, there's a meaningful way to get involved — greeting visitors, assisting with exhibits, researching local history, or helping at events.
     </p>
     <a
       href="/volunteer"
-      class="inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent-light)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+      class="inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium border-2 border-accent text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
       Apply to volunteer &rarr;
     </a>
   </Section>
 
   <Section title="Stay Connected" id="newsletter">
-    <p class="text-[var(--color-ink-muted)] mb-8 max-w-2xl">
+    <p class="text-ink-muted mb-8 max-w-2xl">
       Sign up for our newsletter to receive museum news, upcoming events, and stories from Rantoul's history. We still send physical mailings — so we collect your mailing address alongside your email.
     </p>
     <div class="max-w-2xl">
@@ -224,13 +224,13 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
   </Section>
 
   <Section title="Donations" id="donations">
-    <p class="text-[var(--color-ink-muted)] mb-4">
+    <p class="text-ink-muted mb-4">
       Financial contributions help preserve local history and keep the museum accessible to everyone. Free-will donations are gratefully accepted when you visit.
     </p>
-    <p class="text-[var(--color-ink-muted)] mb-4">
-      <strong class="text-[var(--color-ink)]">Online giving coming soon</strong> — we'll be adding a PayPal donate option shortly.
+    <p class="text-ink-muted mb-4">
+      <strong class="text-ink">Online giving coming soon</strong> — we'll be adding a PayPal donate option shortly.
     </p>
-    <p class="text-sm text-[var(--color-ink-muted)]">
+    <p class="text-sm text-ink-muted">
       The Rantoul Historical Society is a 501(c)(3) nonprofit organization (EIN 23-7427984). Contributions are tax-deductible to the extent allowed by law.
     </p>
   </Section>

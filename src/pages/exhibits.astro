@@ -25,17 +25,17 @@ const galleryImages = await Promise.all(
   title="Exhibits"
   description="Explore exhibits at the Rantoul Historical Society Museum: railroad history, Chanute Air Force Base, everyday life, and more."
 >
-  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Exhibits</h1>
-      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Exhibits</h1>
+      <p class="mt-4 text-lg text-ink-muted">
         Our museum highlights the people, places, and events that shaped Rantoul — from early settlement to Chanute AFB and beyond.
       </p>
     </div>
   </header>
 
   <Section title="Current Exhibits" id="current">
-    <p class="text-[var(--color-ink-muted)] mb-8">
+    <p class="text-ink-muted mb-8">
       Exhibits evolve as new materials are collected. Below are key themes you can explore.
     </p>
     <div class="grid gap-6 sm:grid-cols-2">
@@ -48,7 +48,7 @@ const galleryImages = await Promise.all(
   </Section>
 
   <Section title="Museum Gallery" id="gallery">
-    <p class="text-[var(--color-ink-muted)] mb-8">
+    <p class="text-ink-muted mb-8">
       A selection of photographs from our museum collection. Click any image to view full size.
     </p>
     <div id="pswp-gallery" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
@@ -71,8 +71,8 @@ const galleryImages = await Promise.all(
             />
           </a>
           <figcaption class="mt-2">
-            <span class="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-accent-2)]">{img.category}</span>
-            <p class="text-xs text-[var(--color-ink-muted)] mt-0.5">{img.description}</p>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-accent-2">{img.category}</span>
+            <p class="text-xs text-ink-muted mt-0.5">{img.description}</p>
           </figcaption>
         </figure>
       ))}

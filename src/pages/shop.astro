@@ -18,17 +18,17 @@ const anyPending = items.some((i) => i.pending);
 const tel = contact.phone.href;
 
 const btn =
-  'inline-flex w-full items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2';
+  'inline-flex w-full items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
 ---
 
 <BaseLayout
   title="Shop"
   description="Chanute Air Force Base memorabilia from the Rantoul Historical Society: a Golden Anniversary coin, an End of an Era coffee mug, and a shot glass. Purchases support the museum."
 >
-  <header class="bg-[var(--color-paper-dark)] py-12 md:py-16 px-4 text-center">
+  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
     <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-[var(--color-ink)]">Museum Shop</h1>
-      <p class="mt-4 text-lg text-[var(--color-ink-muted)]">
+      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Museum Shop</h1>
+      <p class="mt-4 text-lg text-ink-muted">
         Chanute Air Force Base memorabilia from the Rantoul Historical Society. Every purchase supports the museum.
       </p>
     </div>
@@ -45,13 +45,13 @@ const btn =
       />
     </figure>
 
-    <p class="text-[var(--color-ink-muted)] mb-8 max-w-2xl">
+    <p class="text-ink-muted mb-8 max-w-2xl">
       Prices do not include shipping. You can have your order shipped, or pick it up for free at the museum during open hours.
     </p>
 
     <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3" role="list">
       {items.map((item) => (
-        <li data-shop-item={item.id} class="card-accent flex flex-col rounded-lg border border-[var(--color-paper-dark)] bg-white shadow-sm overflow-hidden">
+        <li data-shop-item={item.id} class="flex flex-col rounded-lg border border-paper-dark border-t-3 border-t-transparent hover:border-t-accent-2 transition-[border-top-color] duration-150 bg-white shadow-sm overflow-hidden">
           <RegistryImage
             fileName={item.asset.file_name}
             widths={[300, 600]}
@@ -61,18 +61,18 @@ const btn =
             decoding="async"
           />
           <div class="flex flex-1 flex-col p-5">
-            <h3 class="font-heading text-lg font-semibold text-[var(--color-ink)]">{item.name}</h3>
-            <p class="mt-1 text-[var(--color-ink)]">
+            <h3 class="font-heading text-lg font-semibold text-ink leading-tight">{item.name}</h3>
+            <p class="mt-1 text-ink">
               <span class="text-xl font-semibold" data-shop-price={item.id}>${item.price}</span>
-              <span class="text-sm text-[var(--color-ink-muted)]"> plus shipping</span>
+              <span class="text-sm text-ink-muted"> plus shipping</span>
             </p>
-            <p class="mt-2 mb-5 flex-1 text-sm text-[var(--color-ink-muted)]">{item.description}</p>
+            <p class="mt-2 mb-5 flex-1 text-sm text-ink-muted">{item.description}</p>
             {item.pending ? (
-              <a href={tel} data-shop-call class={`${btn} border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent-light)]`}>
+              <a href={tel} data-shop-call class={`${btn} border-2 border-accent text-accent hover:bg-accent-light`}>
                 Call to order
               </a>
             ) : (
-              <a href={item.checkout_url} data-shop-checkout class={`${btn} bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]`}>
+              <a href={item.checkout_url} data-shop-checkout class={`${btn} bg-accent text-white hover:bg-accent-hover`}>
                 Buy now<span class="sr-only">: {item.name}, ${item.price}</span>
               </a>
             )}
@@ -82,17 +82,17 @@ const btn =
     </ul>
 
     {anyPending && (
-      <p class="mt-6 text-sm text-[var(--color-ink-muted)] max-w-2xl">
-        Online ordering is coming soon. For now, call <a href={tel} class="text-[var(--color-accent)] hover:underline">{contact.phone.number}</a> to order, or buy in person at the museum.
+      <p class="mt-6 text-sm text-ink-muted max-w-2xl">
+        Online ordering is coming soon. For now, call <a href={tel} class="text-accent hover:underline">{contact.phone.number}</a> to order, or buy in person at the museum.
       </p>
     )}
   </Section>
 
   <Section id="shipping-pickup" title="Shipping & Pickup" narrow>
-    <ul class="list-disc pl-6 space-y-2 text-[var(--color-ink-muted)]">
-      <li><strong class="text-[var(--color-ink)]">Shipping:</strong> shipped by USPS within the U.S. You'll choose shipping and see its cost at checkout.</li>
+    <ul class="list-disc pl-6 space-y-2 text-ink-muted">
+      <li><strong class="text-ink">Shipping:</strong> shipped by USPS within the U.S. You'll choose shipping and see its cost at checkout.</li>
       <li>
-        <strong class="text-[var(--color-ink)]">Free pickup:</strong> pick up at the museum, {contact.address.line}. {contact.hoursNote}
+        <strong class="text-ink">Free pickup:</strong> pick up at the museum, {contact.address.line}. {contact.hoursNote}
       </li>
     </ul>
   </Section>
