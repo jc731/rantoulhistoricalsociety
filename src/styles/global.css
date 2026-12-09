@@ -13,7 +13,7 @@
   --color-accent-hover: #5a4032;
   --color-accent-light: #e8e2dc;
   /* Secondary accent — decorative highlights (aged brass/amber) */
-  --color-accent-2: #b45309;
+  --color-accent-2: #a14a08; /* darkened from #b45309: small text on paper-dark was 4.07:1, now 4.87:1 (WCAG AA 4.5) */
   --color-accent-2-light: #fef3c7;
   /* Typography */
   --font-heading: 'Georgia', 'Times New Roman', serif;

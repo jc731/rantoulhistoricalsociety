@@ -152,7 +152,7 @@ netlify.toml          build command, Node version, cache headers
   - paper `#f8f6f2` / `#ebe7df`
   - ink `#1a1a1a` / muted `#4a4a4a`
   - accent brown `#6b4e3d`, for links and buttons
-  - secondary accent amber `#b45309`, for section rules and small highlights
+  - secondary accent amber `#a14a08` (darkened from `#b45309` for AA contrast on small text), for section rules and small highlights
 - **Typography:** serif headings for a museum feel, clean sans-serif body.
 - **Imagery:** prominent photography, with alt text and captions from the registry.
 

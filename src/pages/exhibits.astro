@@ -105,9 +105,10 @@ function parseDims(dimensions: string): { w: number; h: number } {
     display: none;
   }
 
-  /* Tint the slide counter with the site's secondary accent */
+  /* Tint the slide counter amber. A lighter amber than --color-accent-2 because the lightbox
+     backdrop is near-black: #b45309 measured 4.18:1 on #000, #f59e0b is 9.78:1. */
   .pswp__counter {
-    color: #b45309;
+    color: #f59e0b;
     opacity: 1;
     font-weight: 600;
   }
