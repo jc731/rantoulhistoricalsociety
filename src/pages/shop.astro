@@ -1,4 +1,6 @@
 ---
+import Button from '../components/Button.astro';
+import PageHeader from '../components/PageHeader.astro';
 import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -16,23 +18,15 @@ const groupImage = assetFor(SHOP_GROUP_IMAGE);
 const items = shopItems.map((item) => ({ ...item, asset: assetFor(item.image), pending: isCheckoutPending(item) }));
 const anyPending = items.some((i) => i.pending);
 const tel = contact.phone.href;
-
-const btn =
-  'inline-flex w-full items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
 ---
 
 <BaseLayout
   title="Shop"
   description="Chanute Air Force Base memorabilia from the Rantoul Historical Society: a Golden Anniversary coin, an End of an Era coffee mug, and a shot glass. Purchases support the museum."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Museum Shop</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        Chanute Air Force Base memorabilia from the Rantoul Historical Society. Every purchase supports the museum.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Museum Shop">
+      Chanute Air Force Base memorabilia from the Rantoul Historical Society. Every purchase supports the museum.
+  </PageHeader>
 
   <Section id="items" title="Chanute Memorabilia">
     <figure class="mb-8">
@@ -68,13 +62,13 @@ const btn =
             </p>
             <p class="mt-2 mb-5 flex-1 text-sm text-ink-muted">{item.description}</p>
             {item.pending ? (
-              <a href={tel} data-shop-call class={`${btn} border-2 border-accent text-accent hover:bg-accent-light`}>
+              <Button href={tel} data-shop-call="" variant="secondary" class="w-full">
                 Call to order
-              </a>
+              </Button>
             ) : (
-              <a href={item.checkout_url} data-shop-checkout class={`${btn} bg-accent text-white hover:bg-accent-hover`}>
+              <Button href={item.checkout_url} data-shop-checkout="" class="w-full">
                 Buy now<span class="sr-only">: {item.name}, ${item.price}</span>
-              </a>
+              </Button>
             )}
           </div>
         </li>

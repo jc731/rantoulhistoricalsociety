@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { Image } from 'astro:assets';
@@ -10,14 +11,9 @@ import { getImageSource } from '../data/image-assets';
   title="Staff & Volunteers"
   description="Meet the dedicated staff and volunteers who keep the Rantoul Historical Society & Museum running."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Staff & Volunteers</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        The Rantoul Historical Society is run by dedicated community members who give their time to preserve local history.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Staff & Volunteers">
+      The Rantoul Historical Society is run by dedicated community members who give their time to preserve local history.
+  </PageHeader>
 
   <Section id="staff-list" narrow>
     {staff.length > 0 ? (
@@ -61,7 +57,7 @@ import { getImageSource } from '../data/image-assets';
 
     <div class="mt-10 rounded-lg bg-paper-dark p-5">
       <p class="text-ink-muted">
-        Interested in joining the team? <a href="/volunteer" class="text-accent hover:underline font-medium">Apply to volunteer →</a>
+        Interested in joining the team? <a href="/volunteer/" class="text-accent hover:underline font-medium">Apply to volunteer →</a>
       </p>
     </div>
   </Section>

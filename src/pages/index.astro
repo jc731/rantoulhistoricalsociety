@@ -1,4 +1,5 @@
 ---
+import Button from '../components/Button.astro';
 import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
@@ -19,9 +20,9 @@ const buildingAsset = getHomeBannerAsset();
     intro={tagline}
     bannerFileName={HOME_BANNER_FILE_NAME}
     bannerAlt={buildingAsset?.alt_text}
-    primaryCta={{ label: 'Plan Your Visit', href: '/visit' }}
-    secondaryCta={{ label: 'Explore the Museum', href: '/exhibits' }}
-    supportCta={{ label: 'Support the Society', href: '/support' }}
+    primaryCta={{ label: 'Plan Your Visit', href: '/visit/' }}
+    secondaryCta={{ label: 'Explore the Museum', href: '/exhibits/' }}
+    supportCta={{ label: 'Support the Society', href: '/support/' }}
   />
 
   <Section title="Why This Museum Matters" id="why">
@@ -73,7 +74,7 @@ const buildingAsset = getHomeBannerAsset();
         decoding="async"
       />
     </div>
-    <a href="/exhibits" class="text-accent font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded">
+    <a href="/exhibits/" class="text-accent font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded">
       Explore exhibits →
     </a>
   </Section>
@@ -82,13 +83,13 @@ const buildingAsset = getHomeBannerAsset();
     <p class="text-ink-muted mb-6">
       We're located at <strong class="text-ink">1040 Klein Avenue, Rantoul, Illinois</strong>. Admission is free; free-will donations are appreciated.
     </p>
-    <a href="/visit" class="inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+    <Button href="/visit/">
       Hours, location &amp; contact →
-    </a>
+    </Button>
   </Section>
 
   <Section id="support-cta">
-    <Callout title="Help keep local history accessible" soft ctaText="Support the Society" ctaHref="/support">
+    <Callout title="Help keep local history accessible" soft ctaText="Support the Society" ctaHref="/support/">
       <p>
         The Society relies on members, volunteers, and community support to preserve Rantoul's history. Your support helps maintain the museum and make our shared heritage available to everyone.
       </p>

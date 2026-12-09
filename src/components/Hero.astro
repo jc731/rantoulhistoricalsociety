@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 import RegistryImage from './RegistryImage.astro';
 
 interface Props {
@@ -41,28 +42,19 @@ const { headline, intro, bannerFileName, bannerAlt, primaryCta, secondaryCta, su
     {intro && <p class="text-lg md:text-xl text-ink-muted mb-8 max-w-2xl mx-auto">{intro}</p>}
     <div class="flex flex-wrap gap-4 justify-center items-center">
       {primaryCta && (
-        <a
-          href={primaryCta.href}
-          class="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-        >
+        <Button href={primaryCta.href} size="lg">
           {primaryCta.label}
-        </a>
+        </Button>
       )}
       {secondaryCta && (
-        <a
-          href={secondaryCta.href}
-          class="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium border-2 border-accent text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-        >
+        <Button href={secondaryCta.href} variant="secondary" size="lg">
           {secondaryCta.label}
-        </a>
+        </Button>
       )}
       {supportCta && (
-        <a
-          href={supportCta.href}
-          class="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium text-ink-muted hover:text-accent transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-        >
+        <Button href={supportCta.href} variant="ghost" size="lg">
           {supportCta.label}
-        </a>
+        </Button>
       )}
     </div>
   </div>

@@ -23,6 +23,11 @@ export default defineConfig({
   // /visit). Keep the pre-7 behavior.
   compressHTML: true,
 
+  // Every page is a directory (about/index.html), and Netlify 301s /about to /about/.
+  // Links must use the slash form; the dev server 404s the other form so a missed link
+  // shows up locally, and scripts/check-links.mjs fails the build on one.
+  trailingSlash: 'always',
+
   // Images use the default sharp service: src/images/ originals are resized to
   // each <RegistryImage> widths list and emitted as WebP under /_astro/ at build time.
 });

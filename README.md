@@ -11,7 +11,7 @@ The website of the Rantoul Historical Society & Museum: a fast, accessible stati
 ```bash
 pnpm install    # Node 24 (Netlify's version); pnpm version is pinned in package.json
 pnpm dev        # dev server → http://localhost:4321  (runs in the background; stop with: pnpm exec astro dev stop)
-pnpm build      # static build → dist/, then runs scripts/check-shop.mjs and scripts/check-no-todo.mjs
+pnpm build      # static build → dist/, then the post-build checks in scripts/ (shop, no-todo, forms, links)
 pnpm preview    # serve dist/ locally
 ```
 
@@ -60,9 +60,11 @@ Primary focus: steps 1–2. Soft calls to action for 3, light framing for 4.
 
 Three forms are plain HTML with `data-netlify="true"` and a honeypot field. Netlify detects them in the published HTML, so they don't need server code. A Netlify email notification fires on each submission.
 
+Build forms from `NetlifyForm` (adds `data-netlify`, the honeypot and the hidden `form-name` input, which must equal the form's `name`) and `FormField` (label with a required `*` or "(optional)", plus the input or textarea). Submit with `<Button type="submit">`. `scripts/check-forms.mjs` fails the build if a Netlify form loses its `form-name`, honeypot or submit button, or if any tag has a duplicated attribute (browsers silently use the first).
+
 | Form name | Where | After submit |
 |-----------|-------|--------------|
-| `membership` | `/support` | PayPal for the chosen tier, or `/thank-you?type=membership-pending` while the PayPal links are unset |
+| `membership` | `/support` | PayPal for the chosen tier (each tier radio's `data-paypal-url`, rendered only once a real link is set), or `/thank-you/?type=membership-pending` while the PayPal links are unset |
 | `volunteer` | `/volunteer` | `/thank-you` |
 | `newsletter` | `NewsletterForm` component on `/support` and `/newsletter` | `/thank-you` |
 
@@ -80,7 +82,7 @@ Items, prices, images and checkout links are in `src/data/shop.ts`. The prices a
 - **To go live:** create the Stripe Payment Links and replace each `TODO_STRIPE_LINK_*` value. On each link:
   - collect a US shipping address
   - offer shipping rates for USPS plus $0 museum pickup
-  - redirect to `/thank-you?type=order` after payment
+  - redirect to `/thank-you/?type=order` after payment
 - **Build check:** `pnpm build` runs `scripts/check-shop.mjs`, which fails the build if:
   - the built `/shop` page disagrees with the content-reference price table
   - a card is missing "plus shipping"
@@ -99,6 +101,8 @@ In person only, as free-will donations. An online option is planned; see [Future
 - **Source of truth for copy:** `content-reference.md`.
 - **Don't invent historical facts.** For product copy, describe only what's printed on the item.
 - **Missing information never reaches a published page.** Use an Astro comment (`{/* TODO: … */}`), which is stripped at build, or a `TODO_…` value in a data file that the page detects and falls back from, as membership and the shop do. Don't use HTML comments (`<!-- … -->`): they ship in the page source. `pnpm build` runs `scripts/check-no-todo.mjs`, which fails if a TODO appears in any built page outside a `<script>`.
+- **Internal links end in a slash:** `/visit/`, not `/visit`. Netlify redirects the short form (an extra round trip per click). `trailingSlash: 'always'` makes the dev server 404 the short form, and `scripts/check-links.mjs` fails the build on one.
+- **Colors use the theme names:** `text-ink`, `bg-paper-dark`, `border-accent`, not `text-[var(--color-ink)]`. Global CSS goes in `@layer base` or `@layer components` in `global.css`, never unlayered (unlayered rules beat every utility).
 - **Contact details, address and hours** have a single source: `src/data/contact.ts`. The header, footer, Visit, Support and Shop all read from it. Use `contact.phone.href` for `tel:` links.
 - **Nonprofit status:** 501(c)(3), EIN 23-7427984, ruling date February 1975 (IRS data via ProPublica Nonprofit Explorer, checked 2026-12-09). Shown on Support.
 
@@ -129,8 +133,9 @@ Content we can't write without them. Keep this list here, not in page comments.
 
 ```
 src/
-  components/   Header, Footer, Hero, Section, Card, Callout, MetaHead, NewsletterForm,
-                RegistryImage (Button is currently unused)
+  components/   Header, Footer, Hero, PageHeader (inner-page title band), Section, Card,
+                Callout, Button, RegistryImage, NetlifyForm, FormField, NewsletterForm,
+                MetaHead
   data/         contact.ts      single source for address, phone, email, hours
                 exhibits.ts     exhibit themes
                 image-assets.ts registry helpers; HOME_BANNER_FILE_NAME
@@ -145,6 +150,8 @@ src/
 scripts/
   check-shop.mjs     post-build check for /shop
   check-no-todo.mjs  post-build check: no TODO in published pages
+  check-forms.mjs    post-build check: Netlify form wiring, no duplicated attributes
+  check-links.mjs    post-build check: same-site links resolve, page links end in /
 public/
   service-worker.js, manifest.webmanifest, icons/   PWA (see Deployment)
 content-reference.md  copy source of truth (and shop prices)

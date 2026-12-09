@@ -1,0 +1,35 @@
+---
+/**
+ * One labeled text field: label (with a required * or "(optional)") plus <input>, or
+ * <textarea> when `multiline` is set. Other attributes (autocomplete, maxlength,
+ * placeholder, rows) pass through to the control.
+ *   <FormField id="nl-email" name="email" label="Email address" type="email" required autocomplete="email" />
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'input'> & HTMLAttributes<'textarea'>, 'id' | 'name' | 'class'> & {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel';
+  required?: boolean;
+  multiline?: boolean;
+  /** Classes for the wrapping <div> (e.g. grid placement). */
+  class?: string;
+};
+
+const { id, name, label, type = 'text', required = false, multiline = false, class: wrapperClass, ...attrs } = Astro.props;
+const control =
+  'w-full rounded border border-paper-dark bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
+---
+
+<div class={wrapperClass}>
+  <label for={id} class="block text-sm font-medium text-ink mb-1">
+    {label} {required ? <span class="text-accent" aria-hidden="true">*</span> : <span class="text-ink-muted font-normal">(optional)</span>}
+  </label>
+  {multiline ? (
+    <textarea id={id} name={name} required={required} class={`${control} resize-y`} {...attrs}></textarea>
+  ) : (
+    <input type={type} id={id} name={name} required={required} class={control} {...attrs} />
+  )}
+</div>

@@ -1,19 +1,35 @@
 ---
-interface Props {
-  href: string;
-  variant?: 'primary' | 'secondary';
-  class?: string;
-}
+/**
+ * Site button. Renders <a> when `href` is set, otherwise <button> (type defaults to "button").
+ * Extra attributes (id, type, disabled, data-*) pass through.
+ *   <Button href="/visit/">Plan your visit</Button>
+ *   <Button type="submit" size="lg" class="w-full">Submit</Button>
+ */
+import type { HTMLAttributes } from 'astro/types';
 
-const { href, variant = 'primary', class: className = '' } = Astro.props;
-const base =
-  'inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
-const styles = {
-  primary:
-    'bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent',
-  secondary:
-    'bg-transparent border-2 border-accent text-accent hover:bg-accent-light focus-visible:ring-accent',
+type Props = (Omit<HTMLAttributes<'a'>, 'class'> & Omit<HTMLAttributes<'button'>, 'class'>) & {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  class?: string;
 };
+
+// `type` is pulled out so it's set once: a second type attribute from the spread would be
+// ignored by the browser (the first one wins), turning submit buttons into plain buttons.
+const { href, variant = 'primary', size = 'md', class: className, type = 'button', ...attrs } = Astro.props;
+const base =
+  'inline-flex items-center justify-center rounded-md font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
+const sizes = { md: 'px-5 py-2.5', lg: 'px-6 py-3' };
+const variants = {
+  primary: 'bg-accent text-white hover:bg-accent-hover disabled:opacity-60',
+  secondary: 'border-2 border-accent text-accent hover:bg-accent-light',
+  ghost: 'text-ink-muted hover:text-accent',
+};
+const classes = [base, sizes[size], variants[variant], className];
 ---
 
-<a href={href} class:list={[base, styles[variant], className]}><slot /></a>
+{href ? (
+  <a href={href} class:list={classes} {...attrs}><slot /></a>
+) : (
+  <button type={type} class:list={classes} {...attrs}><slot /></button>
+)}

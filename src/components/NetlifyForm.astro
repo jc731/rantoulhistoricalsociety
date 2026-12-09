@@ -1,0 +1,20 @@
+---
+/**
+ * A Netlify Forms form: data-netlify, the honeypot, and the hidden form-name input,
+ * which must equal `name` or Netlify drops AJAX/JS submissions. Fields go in the slot.
+ * Other attributes (id, class, novalidate) pass through.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'form'>, 'name'> & { name: string };
+
+const { name, action = '/thank-you/', ...attrs } = Astro.props;
+---
+
+<form name={name} method="POST" action={action} data-netlify="true" data-netlify-honeypot="bot-field" {...attrs}>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="hidden" aria-hidden="true">
+    <label>Do not fill this out: <input name="bot-field" /></label>
+  </p>
+  <slot />
+</form>

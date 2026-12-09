@@ -1,4 +1,6 @@
 ---
+import Button from '../components/Button.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -6,11 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Thank You"
   description="Thank you for contacting the Rantoul Historical Society."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Thank You</h1>
-    </div>
-  </header>
+  <PageHeader title="Thank You" />
 
   <section class="py-12 md:py-16 px-4">
     <div class="mx-auto max-w-2xl text-center">
@@ -24,14 +22,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Thank you for your order! A receipt is on its way to your email. If you chose pickup, stop by the museum during open hours. If you chose shipping, we'll mail your order soon.
       </p>
       <p class="text-ink-muted mb-8">
-        If you have any questions in the meantime, please <a href="/visit" class="text-accent hover:underline">get in touch</a> or stop by during <a href="/visit#hours" class="text-accent hover:underline">museum hours</a>.
+        If you have any questions in the meantime, please <a href="/visit/" class="text-accent hover:underline">get in touch</a> or stop by during <a href="/visit/#hours" class="text-accent hover:underline">museum hours</a>.
       </p>
-      <a
-        href="/"
-        class="inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      >
+      <Button href="/" size="lg">
         Return home
-      </a>
+      </Button>
     </div>
   </section>
 </BaseLayout>

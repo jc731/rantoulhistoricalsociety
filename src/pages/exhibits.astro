@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
@@ -25,14 +26,9 @@ const galleryImages = await Promise.all(
   title="Exhibits"
   description="Explore exhibits at the Rantoul Historical Society Museum: railroad history, Chanute Air Force Base, everyday life, and more."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Exhibits</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        Our museum highlights the people, places, and events that shaped Rantoul — from early settlement to Chanute AFB and beyond.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Exhibits">
+      Our museum highlights the people, places, and events that shaped Rantoul — from early settlement to Chanute AFB and beyond.
+  </PageHeader>
 
   <Section title="Current Exhibits" id="current">
     <p class="text-ink-muted mb-8">

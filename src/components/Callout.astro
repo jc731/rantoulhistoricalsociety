@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 interface Props {
   title: string;
   /** Optional CTA label */
@@ -25,11 +26,8 @@ const { title, ctaText, ctaHref, soft = false } = Astro.props;
     <slot />
   </div>
   {ctaText && ctaHref && (
-    <a
-      href={ctaHref}
-      class="inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-    >
+    <Button href={ctaHref}>
       {ctaText}
-    </a>
+    </Button>
   )}
 </section>

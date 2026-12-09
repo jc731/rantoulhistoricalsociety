@@ -1,9 +1,11 @@
 ---
+import FormField from '../components/FormField.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import Button from '../components/Button.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 
-const input = 'w-full rounded border border-paper-dark bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
-const label = 'block text-sm font-medium text-ink mb-1';
 const checkLabel = 'flex items-start gap-2.5 text-sm text-ink-muted cursor-pointer';
 const checkInput = 'mt-0.5 h-4 w-4 rounded border-paper-dark accent-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 shrink-0';
 
@@ -36,14 +38,9 @@ const ageOptions = [
   title="Volunteer"
   description="Volunteer with the Rantoul Historical Society. Help preserve and share the history of Rantoul, Illinois."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Volunteer with Us</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        The Rantoul Historical Society is a volunteer-driven organization. We'd love your help.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Volunteer with Us">
+      The Rantoul Historical Society is a volunteer-driven organization. We'd love your help.
+  </PageHeader>
 
   <Section id="volunteer-intro" narrow>
     <p class="text-ink-muted mb-4">
@@ -55,50 +52,22 @@ const ageOptions = [
   </Section>
 
   <Section id="volunteer-form" narrow>
-    <form
+    <NetlifyForm
       id="volunteer-application"
       name="volunteer"
-      method="POST"
-      action="/thank-you"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
       class="space-y-6"
     >
-      <input type="hidden" name="form-name" value="volunteer" />
-      <p class="hidden" aria-hidden="true">
-        <label>Do not fill this out: <input name="bot-field" /></label>
-      </p>
 
       {/* Name */}
       <div class="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label for="vol-first-name" class={label}>
-            First name <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="vol-first-name" name="first-name" required autocomplete="given-name" class={input} />
-        </div>
-        <div>
-          <label for="vol-last-name" class={label}>
-            Last name <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="vol-last-name" name="last-name" required autocomplete="family-name" class={input} />
-        </div>
+        <FormField id="vol-first-name" name="first-name" label="First name" required autocomplete="given-name" />
+        <FormField id="vol-last-name" name="last-name" label="Last name" required autocomplete="family-name" />
       </div>
 
       {/* Contact */}
       <div class="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label for="vol-email" class={label}>
-            Email <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="email" id="vol-email" name="email" required autocomplete="email" class={input} />
-        </div>
-        <div>
-          <label for="vol-phone" class={label}>
-            Phone <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="tel" id="vol-phone" name="phone" required autocomplete="tel" class={input} />
-        </div>
+        <FormField id="vol-email" name="email" label="Email" type="email" required autocomplete="email" />
+        <FormField id="vol-phone" name="phone" label="Phone" type="tel" required autocomplete="tel" />
       </div>
 
       {/* Age range */}
@@ -161,49 +130,36 @@ const ageOptions = [
       </fieldset>
 
       {/* Experience */}
-      <div>
-        <label for="vol-experience" class={label}>
-          Relevant experience or skills <span class="text-ink-muted font-normal">(optional)</span>
-        </label>
-        <textarea
-          id="vol-experience"
-          name="experience"
-          rows="4"
-          class={`${input} resize-y`}
-          placeholder="Anything you'd like us to know — previous volunteer work, relevant skills, interests in local history, etc."
-        ></textarea>
-      </div>
+      <FormField
+        id="vol-experience"
+        name="experience"
+        label="Relevant experience or skills"
+        multiline
+        rows="4"
+        placeholder="Anything you'd like us to know — previous volunteer work, relevant skills, interests in local history, etc."
+      />
 
       {/* Referral */}
-      <div>
-        <label for="vol-referral" class={label}>
-          How did you hear about us? <span class="text-ink-muted font-normal">(optional)</span>
-        </label>
-        <input type="text" id="vol-referral" name="how-did-you-hear" class={input} />
-      </div>
+      <FormField id="vol-referral" name="how-did-you-hear" label="How did you hear about us?" />
 
       <p class="text-xs text-ink-muted">
         Required fields marked <span class="text-accent" aria-hidden="true">*</span>
       </p>
 
-      <button
-        id="vol-submit"
-        type="submit"
-        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      >
+      <Button id="vol-submit" type="submit" size="lg" class="w-full">
         Submit application
-      </button>
-    </form>
+      </Button>
+    </NetlifyForm>
   </Section>
 </BaseLayout>
 
-<script is:inline>
+<script>
   (function () {
-    const form = document.getElementById('volunteer-application');
+    const form = document.getElementById('volunteer-application') as HTMLFormElement | null;
     if (!form) return;
 
-    const availabilityError = document.getElementById('availability-error');
-    const interestError = document.getElementById('interest-error');
+    const availabilityError = document.getElementById('availability-error')!;
+    const interestError = document.getElementById('interest-error')!;
 
     form.addEventListener('submit', function (e) {
       let valid = true;
@@ -226,7 +182,7 @@ const ageOptions = [
 
       if (!valid) {
         e.preventDefault();
-        const firstError = form.querySelector('[role="alert"]:not(.hidden)');
+        const firstError = form!.querySelector('[role="alert"]:not(.hidden)');
         if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });

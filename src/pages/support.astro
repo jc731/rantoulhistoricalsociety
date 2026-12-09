@@ -1,4 +1,8 @@
 ---
+import FormField from '../components/FormField.astro';
+import NetlifyForm from '../components/NetlifyForm.astro';
+import Button from '../components/Button.astro';
+import PageHeader from '../components/PageHeader.astro';
 import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -7,12 +11,7 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import { contact } from '../data/contact';
 import { membershipLevels } from '../data/membership';
 
-const inp = 'w-full rounded border border-paper-dark bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
-const lbl = 'block text-sm font-medium text-ink mb-1';
-
-const paypalUrlMap = Object.fromEntries(
-  membershipLevels.map((lvl) => [lvl.id, lvl.paypal_url])
-);
+const paypalUrlFor = (url: string) => (url.startsWith('TODO') ? undefined : url);
 const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith('TODO'));
 ---
 
@@ -20,14 +19,9 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
   title="Support"
   description="Support the Rantoul Historical Society through membership, volunteering, or donations. Join today and help preserve Rantoul's history."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Supporting the Rantoul Historical Society</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        The Society relies on the support of members, volunteers, and the community to continue preserving Rantoul's history.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Supporting the Rantoul Historical Society">
+      The Society relies on the support of members, volunteers, and the community to continue preserving Rantoul's history.
+  </PageHeader>
 
   <Section title="Ways to Support" id="ways">
     <ul class="list-disc pl-6 space-y-2 text-ink-muted">
@@ -73,78 +67,30 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         : "Fill out the form below and you'll be taken to PayPal to complete payment for your selected tier."}
     </p>
 
-    <form
+    <NetlifyForm
       id="membership-form"
       name="membership"
-      method="POST"
-      action="/thank-you"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
       class="max-w-2xl space-y-6"
     >
-      <input type="hidden" name="form-name" value="membership" />
-      <p class="hidden" aria-hidden="true">
-        <label>Do not fill this out: <input name="bot-field" /></label>
-      </p>
 
       {/* Name */}
       <div class="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label for="mem-first-name" class={lbl}>
-            First name <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="mem-first-name" name="first-name" required autocomplete="given-name" class={inp} />
-        </div>
-        <div>
-          <label for="mem-last-name" class={lbl}>
-            Last name <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="mem-last-name" name="last-name" required autocomplete="family-name" class={inp} />
-        </div>
+        <FormField id="mem-first-name" name="first-name" label="First name" required autocomplete="given-name" />
+        <FormField id="mem-last-name" name="last-name" label="Last name" required autocomplete="family-name" />
       </div>
 
       {/* Contact */}
       <div class="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label for="mem-email" class={lbl}>
-            Email <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="email" id="mem-email" name="email" required autocomplete="email" class={inp} />
-        </div>
-        <div>
-          <label for="mem-phone" class={lbl}>
-            Phone <span class="text-ink-muted font-normal">(optional)</span>
-          </label>
-          <input type="tel" id="mem-phone" name="phone" autocomplete="tel" class={inp} />
-        </div>
+        <FormField id="mem-email" name="email" label="Email" type="email" required autocomplete="email" />
+        <FormField id="mem-phone" name="phone" label="Phone" type="tel" autocomplete="tel" />
       </div>
 
       {/* Address */}
-      <div>
-        <label for="mem-street" class={lbl}>
-          Street address <span class="text-accent" aria-hidden="true">*</span>
-        </label>
-        <input type="text" id="mem-street" name="street-address" required autocomplete="street-address" class={inp} />
-      </div>
+      <FormField id="mem-street" name="street-address" label="Street address" required autocomplete="street-address" />
       <div class="grid gap-4 sm:grid-cols-3">
-        <div>
-          <label for="mem-city" class={lbl}>
-            City <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="mem-city" name="city" required autocomplete="address-level2" class={inp} />
-        </div>
-        <div>
-          <label for="mem-state" class={lbl}>
-            State <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="mem-state" name="state" required value="IL" maxlength="2" autocomplete="address-level1" class={inp} />
-        </div>
-        <div>
-          <label for="mem-zip" class={lbl}>
-            ZIP <span class="text-accent" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="mem-zip" name="zip" required inputmode="numeric" maxlength="10" autocomplete="postal-code" class={inp} />
-        </div>
+        <FormField id="mem-city" name="city" label="City" required autocomplete="address-level2" />
+        <FormField id="mem-state" name="state" label="State" required value="IL" maxlength="2" autocomplete="address-level1" />
+        <FormField id="mem-zip" name="zip" label="ZIP" required inputmode="numeric" maxlength="10" autocomplete="postal-code" />
       </div>
 
       {/* Tier radio cards */}
@@ -159,6 +105,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
                 type="radio"
                 name="membership-tier"
                 value={level.id}
+                data-paypal-url={paypalUrlFor(level.paypal_url)}
                 required
                 class="mt-0.5 h-4 w-4 accent-accent shrink-0"
               />
@@ -174,12 +121,7 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       </fieldset>
 
       {/* Referral */}
-      <div>
-        <label for="mem-referral" class={lbl}>
-          How did you hear about us? <span class="text-ink-muted font-normal">(optional)</span>
-        </label>
-        <input type="text" id="mem-referral" name="how-did-you-hear" class={inp} />
-      </div>
+      <FormField id="mem-referral" name="how-did-you-hear" label="How did you hear about us?" />
 
       <p class="text-xs text-ink-muted">
         Required fields marked <span class="text-accent" aria-hidden="true">*</span>.{paypalPending ? "" : " After submitting, you'll be taken to PayPal to complete payment for your selected tier."}
@@ -188,14 +130,10 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
       <p id="membership-error" class="hidden text-sm text-red-700" role="alert">
         Sorry, your sign-up didn't go through. Please try again, or call <a href={contact.phone.href} class="underline">{contact.phone.number}</a> and we'll get you set up.
       </p>
-      <button
-        id="membership-submit"
-        type="submit"
-        class="w-full inline-flex items-center justify-center rounded-md px-6 py-3 font-medium bg-accent text-white hover:bg-accent-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-60"
-      >
+      <Button id="membership-submit" type="submit" size="lg" class="w-full">
         {paypalPending ? <>Sign up &rarr;</> : <>Join and proceed to payment &rarr;</>}
-      </button>
-    </form>
+      </Button>
+    </NetlifyForm>
 
     <p class="mt-6 text-sm text-ink-muted max-w-2xl">
       Prefer to pay by check? Call <a href={contact.phone.href} class="text-accent hover:underline">{contact.phone.number}</a> and we'll get you set up.
@@ -206,12 +144,9 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     <p class="text-ink-muted mb-4">
       Volunteers are the heart of the Society. Whether you can spare a few hours a month or more, there's a meaningful way to get involved — greeting visitors, assisting with exhibits, researching local history, or helping at events.
     </p>
-    <a
-      href="/volunteer"
-      class="inline-flex items-center justify-center rounded-md px-5 py-2.5 font-medium border-2 border-accent text-accent hover:bg-accent-light transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-    >
+    <Button href="/volunteer/" variant="secondary">
       Apply to volunteer &rarr;
-    </a>
+    </Button>
   </Section>
 
   <Section title="Stay Connected" id="newsletter">
@@ -236,10 +171,12 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
   </Section>
 </BaseLayout>
 
-<script define:vars={{ paypalUrlMap }}>
+<script>
+  // Processed (bundled) script; the tier's PayPal URL comes from its radio's data-paypal-url,
+  // which is only rendered once the URL is real (not a TODO_ placeholder).
   (function () {
-    const form = document.getElementById('membership-form');
-    const submitBtn = document.getElementById('membership-submit');
+    const form = document.getElementById('membership-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('membership-submit') as HTMLButtonElement | null;
     const submitError = document.getElementById('membership-error');
     if (!form || !submitBtn || !submitError) return;
     const submitLabel = submitBtn.textContent;
@@ -247,9 +184,8 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      const selected = form.querySelector('input[name="membership-tier"]:checked');
-      const tierId = selected ? selected.value : null;
-      const paypalUrl = tierId ? paypalUrlMap[tierId] : null;
+      const selected = form.querySelector<HTMLInputElement>('input[name="membership-tier"]:checked');
+      const paypalUrl = selected?.dataset.paypalUrl;
 
       submitError.classList.add('hidden');
       submitBtn.disabled = true;
@@ -261,18 +197,18 @@ const paypalPending = membershipLevels.every((lvl) => lvl.paypal_url.startsWith(
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString(),
+          body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
         });
         saved = res.ok;
       } catch {
         saved = false;
       }
 
-      if (paypalUrl && !paypalUrl.startsWith('TODO')) {
+      if (paypalUrl) {
         // PayPal records the payer, so continue to payment even if saving the form failed.
         window.location.href = paypalUrl;
       } else if (saved) {
-        window.location.href = '/thank-you?type=membership-pending';
+        window.location.href = '/thank-you/?type=membership-pending';
       } else {
         // Without PayPal, the form submission is the only record: don't claim success.
         submitBtn.disabled = false;

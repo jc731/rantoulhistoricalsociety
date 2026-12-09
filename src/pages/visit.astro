@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import RegistryImage from '../components/RegistryImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
@@ -11,14 +12,9 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(contact.address
   title="Visit"
   description="Visit the Rantoul Historical Society Museum at 1040 Klein Ave., Rantoul, IL. Free admission. Open Tue, Fri, Sat & Sun 10 AM–3 PM."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Visiting the Museum</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        The Rantoul Historical Society Museum welcomes visitors interested in learning more about the community's history.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Visiting the Museum">
+      The Rantoul Historical Society Museum welcomes visitors interested in learning more about the community's history.
+  </PageHeader>
 
   {/* Building exterior so visitors can recognize the place */}
   <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-8">

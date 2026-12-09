@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 ---
@@ -7,14 +8,9 @@ import Section from '../../components/Section.astro';
   title="Illinois Library Grant"
   description="The Rantoul Historical Society is grateful for support from the Illinois State Library grant program."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Illinois Library Grant</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        Grant support from the Illinois State Library helps the Society preserve and share Rantoul's history.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Illinois Library Grant">
+      Grant support from the Illinois State Library helps the Society preserve and share Rantoul's history.
+  </PageHeader>
 
   <Section id="grant-overview" narrow>
     <p class="mb-6 text-ink-muted">
@@ -32,7 +28,7 @@ import Section from '../../components/Section.astro';
 
   <Section id="grant-back" narrow>
     <p>
-      <a href="/about" class="text-accent hover:underline font-medium">← Back to About</a>
+      <a href="/about/" class="text-accent hover:underline font-medium">← Back to About</a>
     </p>
   </Section>
 </BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
@@ -8,14 +9,9 @@ import NewsletterForm from '../components/NewsletterForm.astro';
   title="Newsletter"
   description="Sign up for the Rantoul Historical Society newsletter. Stay informed about museum news, events, and local history."
 >
-  <header class="bg-paper-dark py-12 md:py-16 px-4 text-center">
-    <div class="mx-auto max-w-3xl">
-      <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink leading-tight">Stay Connected</h1>
-      <p class="mt-4 text-lg text-ink-muted">
-        Sign up to receive news, updates, and event invitations from the Rantoul Historical Society.
-      </p>
-    </div>
-  </header>
+  <PageHeader title="Stay Connected">
+      Sign up to receive news, updates, and event invitations from the Rantoul Historical Society.
+  </PageHeader>
 
   <Section id="newsletter-form" narrow>
     <p class="text-ink-muted mb-8">
